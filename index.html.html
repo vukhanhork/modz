@@ -1,0 +1,3125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Shop - Vũ Quốc Khánh</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0614;
+    --bg-2:#120a24;
+    --panel:rgba(255,255,255,0.06);
+    --panel-2:rgba(255,255,255,0.03);
+    --card:rgba(255,255,255,0.05);
+    --border:rgba(255,255,255,0.10);
+    --text:#f5f3ff;
+    --muted:#c4b5fd;
+    --muted-2:#a78bfa;
+    --accent:#a855f7;
+    --accent-2:#7c3aed;
+    --accent-3:#ec4899;
+    --success:#4ade80;
+    --shadow:0 20px 50px rgba(0,0,0,0.35);
+    --radius:22px;
+    --radius-sm:16px;
+    --max-width:1180px;
+  }
+
+  *{
+    box-sizing:border-box;
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+
+  html{scroll-behavior:smooth}
+
+  body{
+    margin:0;
+    color:var(--text);
+    background:
+      radial-gradient(circle at top left, rgba(168,85,247,0.22), transparent 28%),
+      radial-gradient(circle at top right, rgba(236,72,153,0.18), transparent 24%),
+      radial-gradient(circle at bottom, rgba(124,58,237,0.20), transparent 26%),
+      linear-gradient(180deg, #090512 0%, #10071d 35%, #130923 100%);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size:32px 32px;
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,0.35), transparent);
+  }
+
+  a{color:#e9d5ff}
+
+  .wrap{
+    max-width:var(--max-width);
+    margin:24px auto;
+    padding:20px;
+    display:grid;
+    grid-template-columns:320px 1fr;
+    gap:22px;
+  }
+
+  .left{
+    background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.035));
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid var(--border);
+    border-radius:28px;
+    padding:22px;
+    height:calc(100vh - 88px);
+    position:sticky;
+    top:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    min-height:560px;
+    box-shadow:var(--shadow);
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+
+  .logo{
+    width:50px;
+    height:50px;
+    background:none;
+    border:none;
+    box-shadow:none;
+    border-radius:0;
+    padding:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:visible;
+    flex-shrink:0;
+  }
+
+  .logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+    background:none;
+  }
+
+  .brand h1{
+    font-size:18px;
+    margin:0;
+    font-weight:800;
+    letter-spacing:0.2px;
+  }
+
+  .brand .sub{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:4px;
+  }
+
+  .nav{
+    margin-top:22px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+
+  .nav button{
+    width:100%;
+    text-align:left;
+    background:transparent;
+    border:1px solid transparent;
+    color:#f3e8ff;
+    padding:14px 14px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    font-weight:700;
+    transition:all .22s ease;
+  }
+
+  .nav button:hover{
+    transform:translateX(4px);
+    background:linear-gradient(90deg, rgba(168,85,247,0.14), rgba(236,72,153,0.08));
+    border-color:rgba(255,255,255,0.08);
+  }
+
+  .nav button.active{
+    background:linear-gradient(90deg, rgba(168,85,247,0.22), rgba(236,72,153,0.14));
+    border-color:rgba(255,255,255,0.12);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), 0 10px 22px rgba(124,58,237,0.18);
+  }
+
+  .meta{
+    color:#ddd6fe;
+    font-size:13px;
+    margin-top:16px;
+    line-height:1.7;
+  }
+
+  .bottom-left{
+    display:flex;
+    gap:12px;
+    align-items:end;
+    justify-content:space-between;
+    margin-top:22px;
+    padding-top:18px;
+    border-top:1px solid rgba(255,255,255,0.08);
+  }
+
+  .cta,.btn{
+    background:linear-gradient(135deg, var(--accent-3), var(--accent), var(--accent-2));
+    color:white;
+    padding:11px 16px;
+    border-radius:14px;
+    font-weight:800;
+    border:0;
+    cursor:pointer;
+    box-shadow:0 14px 30px rgba(168,85,247,0.30);
+    transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+  }
+
+  .cta:hover,.btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 18px 36px rgba(168,85,247,0.36);
+  }
+
+  .ghost{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.10);
+    color:#f5eaff;
+    padding:10px 13px;
+    border-radius:14px;
+    cursor:pointer;
+    transition:all .18s ease;
+  }
+
+  .ghost:hover{
+    background:rgba(255,255,255,0.08);
+    transform:translateY(-1px);
+  }
+
+  .three-dot{
+    display:none;
+    position:fixed;
+    left:14px;
+    top:16px;
+    z-index:120;
+  }
+
+  .three-dot button{
+    background:linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+    border:1px solid rgba(255,255,255,0.12);
+    color:#fff;
+    padding:12px 14px;
+    border-radius:16px;
+    box-shadow:0 14px 34px rgba(0,0,0,0.35);
+    font-weight:800;
+    font-size:20px;
+    cursor:pointer;
+  }
+
+  .three-dot .dotline{
+    display:block;
+    line-height:1;
+    letter-spacing:6px;
+  }
+
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.035));
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:26px;
+    padding:24px;
+    box-shadow:var(--shadow);
+  }
+
+  header.page-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:16px;
+  }
+
+  header.page-head h2{
+    margin:0;
+    font-size:22px;
+    font-weight:800;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:18px;
+  }
+
+  .tile{
+    background:linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.04));
+    border:1px solid rgba(255,255,255,0.10);
+    padding:18px;
+    border-radius:20px;
+    box-shadow:0 8px 22px rgba(0,0,0,0.18);
+    transition:transform .18s ease, border-color .18s ease;
+  }
+
+  .tile:hover{
+    transform:translateY(-4px);
+    border-color:rgba(216,180,254,0.32);
+  }
+
+  .small{
+    font-size:13px;
+    color:#ddd6fe;
+  }
+
+  .tiny{
+    font-size:12px;
+    color:#c4b5fd;
+  }
+
+  .form-row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:12px;
+  }
+
+  input[type=text],
+  input[type=password],
+  input[type=number],
+  select,
+  textarea{
+    width:100%;
+    padding:13px 14px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.10);
+    background:rgba(255,255,255,0.05);
+    color:#fff;
+    outline:none;
+    transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+
+  input::placeholder,
+  textarea::placeholder{
+    color:#c4b5fd;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus{
+    border-color:rgba(216,180,254,0.55);
+    box-shadow:0 0 0 4px rgba(168,85,247,0.15);
+    background:rgba(255,255,255,0.07);
+  }
+
+  label{
+    font-size:13px;
+    color:#ddd6fe;
+    display:block;
+    margin-bottom:7px;
+    font-weight:600;
+  }
+
+  .table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+    overflow:hidden;
+  }
+
+  .table th,
+  .table td{
+    padding:12px 10px;
+    text-align:left;
+    border-bottom:1px solid rgba(255,255,255,0.07);
+    font-size:14px;
+    vertical-align:top;
+  }
+
+  .table th{
+    color:#f5d0fe;
+    font-size:13px;
+    font-weight:700;
+    background:rgba(255,255,255,0.03);
+  }
+
+  .kbd{
+    background:rgba(255,255,255,0.08);
+    padding:6px 9px;
+    border-radius:10px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:#f5d0fe;
+    border:1px solid rgba(255,255,255,0.08);
+    display:inline-block;
+  }
+
+  .notice{
+    background:linear-gradient(135deg, rgba(168,85,247,0.22), rgba(236,72,153,0.18));
+    padding:12px 14px;
+    border-radius:16px;
+    color:#fdf4ff;
+    font-weight:700;
+    border:1px solid rgba(255,255,255,0.10);
+  }
+
+  .price{
+    font-size:22px;
+    font-weight:900;
+    color:#f5d0fe;
+    text-shadow:0 0 18px rgba(236,72,153,0.20);
+  }
+
+  .muted{color:var(--muted)}
+  .success{color:var(--success); font-weight:700}
+
+  .pill{
+    background:linear-gradient(135deg, rgba(168,85,247,0.18), rgba(236,72,153,0.12));
+    padding:8px 10px;
+    border-radius:999px;
+    font-size:13px;
+    color:#f5d0fe;
+    border:1px solid rgba(255,255,255,0.10);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .video-box{
+    background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    border-radius:22px;
+    padding:18px;
+    min-height:180px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#ddd6fe;
+    border:1px solid rgba(255,255,255,0.10);
+  }
+
+  .brand-home{
+    display:flex;
+    gap:16px;
+    align-items:center;
+  }
+
+  .brand-home .logo-lg{
+    width:160px;
+    height:80px;
+    background:none;
+    border:none;
+    box-shadow:none;
+    border-radius:0;
+    padding:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:visible;
+    flex-shrink:0;
+  }
+
+  .brand-home .logo-lg img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+    background:none;
+  }
+
+  .brand-home h1{
+    margin:0;
+    font-size:30px;
+    font-weight:900;
+    letter-spacing:-0.02em;
+  }
+
+  .brand-home .tag{
+    color:#ddd6fe;
+    margin-top:8px;
+    max-width:520px;
+    line-height:1.7;
+  }
+
+  .hero-banner{
+    margin-top:18px;
+    padding:22px;
+    border-radius:24px;
+    background:
+      radial-gradient(circle at right top, rgba(236,72,153,0.22), transparent 26%),
+      linear-gradient(135deg, rgba(124,58,237,0.30), rgba(168,85,247,0.18), rgba(255,255,255,0.05));
+    border:1px solid rgba(255,255,255,0.10);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+
+  .hero-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:14px;
+  }
+
+  .hero-stats{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  .stat-box{
+    min-width:140px;
+    padding:14px 16px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.10);
+  }
+
+  .stat-box strong{
+    display:block;
+    font-size:20px;
+    margin-top:5px;
+  }
+
+  .flex{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+
+  .right-actions{
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+
+  .topup-layout{
+    display:grid;
+    grid-template-columns:1fr 340px;
+    gap:22px;
+    align-items:start;
+    margin-top:18px;
+  }
+
+  .topup-form-card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    border-radius:22px;
+    padding:20px;
+    border:1px solid rgba(255,255,255,0.10);
+  }
+
+  .topup-image-box{
+    max-width:340px;
+    width:100%;
+    margin:0 auto;
+    background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+    border-radius:30px;
+    padding:14px;
+    box-shadow:0 18px 40px rgba(0,0,0,0.25);
+    border:1px solid rgba(255,255,255,0.10);
+  }
+
+  .topup-image-box img{
+    width:100%;
+    display:block;
+    border-radius:22px;
+  }
+
+  .topup-note{
+    margin-top:12px;
+    font-size:13px;
+    color:#ddd6fe;
+    line-height:1.7;
+  }
+
+  .mobile-nav{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:290px;
+    background:linear-gradient(180deg, #12081f, #0a0513);
+    transform:translateX(-110%);
+    transition:transform .25s cubic-bezier(.2,.9,.2,1);
+    z-index:140;
+    padding:22px;
+    box-shadow:12px 0 36px rgba(0,0,0,0.45);
+    border-right:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+  }
+
+  .mobile-nav.open{ transform:translateX(0); }
+
+  .mobile-nav .close{ position:relative; margin-bottom:12px; z-index:220; }
+  .mobile-nav .close .ghost{ padding:12px 14px; border-radius:12px; }
+
+  /* overlay phía sau mobile nav */
+  .mobile-nav-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    z-index:130;
+    display:none;
+    transition:opacity .18s ease;
+    opacity:0;
+  }
+  .mobile-nav-overlay.open{ display:block; opacity:1; }
+
+  .mobile-nav .close{margin-bottom:12px}
+  .list-clean{
+    margin:10px 0 0;
+    padding-left:18px;
+    color:#ddd6fe;
+    line-height:1.7;
+  }
+
+  /* Mobile account footer (show near bottom of mobile nav) */
+  .mobile-account-footer{
+    position:absolute;
+    left:18px;
+    right:18px;
+    bottom:18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px;
+    border-radius:12px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+    box-shadow:0 8px 30px rgba(0,0,0,0.45);
+    backdrop-filter: blur(6px);
+    transition:transform .18s ease, opacity .18s ease;
+    opacity:0; transform:translateY(8px);
+    pointer-events:none;
+    z-index:160;
+  }
+  .mobile-account-footer.open{
+    opacity:1; transform:translateY(0); pointer-events:auto;
+  }
+  .mobile-account-left{ display:flex; gap:10px; align-items:center; min-width:0; }
+  .mobile-avatar{
+    width:44px; height:44px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; font-weight:800; font-size:14px;
+    box-shadow:0 8px 22px rgba(124,58,237,0.16);
+  }
+  .mobile-account-info{ min-width:0; overflow:hidden; }
+  .mobile-account-info #mobileAccName{ white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+  .mobile-account-actions{ display:flex; gap:8px; align-items:center; flex-shrink:0; }
+  #mobileLogoutBtn{ padding:8px 10px; border-radius:10px; font-weight:800; background:linear-gradient(135deg,#ff6aa6,#a855f7); color:#fff; border:0; box-shadow:0 10px 30px rgba(168,85,247,0.22); }
+  #mobileLogoutBtn:hover{ transform:translateY(-2px); }
+
+  @media (max-width:900px){
+    .wrap{
+      grid-template-columns:1fr;
+      padding:12px;
+      margin-top:64px;
+    }
+
+    .left{display:none}
+    .three-dot{display:block}
+    .card{padding:18px}
+    .grid{grid-template-columns:1fr}
+    .topup-layout{grid-template-columns:1fr}
+    .topup-image-box{max-width:300px}
+    .brand-home{
+      flex-direction:column;
+      align-items:flex-start;
+    }
+    .brand-home h1{font-size:26px}
+    .hero-banner{
+      padding:18px;
+      flex-direction:column;
+      align-items:flex-start;
+    }
+    .hero-stats{
+      width:100%;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+    }
+    .stat-box{min-width:unset}
+    .brand-home .logo-lg{
+      width:130px;
+      height:65px;
+    }
+    .mobile-nav{ width:92%; }
+    .mobile-account-footer{ left:12px; right:12px; bottom:14px; }
+    .mobile-avatar{ width:40px; height:40px; font-size:13px; }
+    .mobile-nav-overlay{ z-index:135; }
+  }
+
+
+  /* ===== Nâng cấp giao diện đăng nhập / hiệu ứng chọn / mua thành công ===== */
+  @keyframes auroraShift{
+    0%{ transform:translate3d(-4%, -3%, 0) scale(1); opacity:.75; }
+    50%{ transform:translate3d(5%, 4%, 0) scale(1.08); opacity:1; }
+    100%{ transform:translate3d(-4%, -3%, 0) scale(1); opacity:.75; }
+  }
+
+  @keyframes floatSoft{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-8px); }
+  }
+
+  @keyframes shineSweep{
+    0%{ transform:translateX(-140%) skewX(-18deg); opacity:0; }
+    25%{ opacity:.55; }
+    100%{ transform:translateX(150%) skewX(-18deg); opacity:0; }
+  }
+
+  @keyframes rippleOut{
+    from{ transform:translate(-50%, -50%) scale(0); opacity:.55; }
+    to{ transform:translate(-50%, -50%) scale(14); opacity:0; }
+  }
+
+  @keyframes successPop{
+    0%{ transform:scale(.65); opacity:0; }
+    55%{ transform:scale(1.06); opacity:1; }
+    100%{ transform:scale(1); opacity:1; }
+  }
+
+  @keyframes confettiDrop{
+    0%{ transform:translateY(-18px) rotate(0deg); opacity:0; }
+    15%{ opacity:1; }
+    100%{ transform:translateY(126px) rotate(320deg); opacity:0; }
+  }
+
+  @keyframes glowPulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(96,165,250,0.0), 0 22px 48px rgba(76,29,149,.28); }
+    50%{ box-shadow:0 0 0 10px rgba(96,165,250,0.08), 0 28px 64px rgba(59,130,246,.22); }
+  }
+
+  .landing{
+    background:
+      radial-gradient(circle at 18% 18%, rgba(59,130,246,0.22), transparent 22%),
+      radial-gradient(circle at 85% 12%, rgba(168,85,247,0.26), transparent 24%),
+      radial-gradient(circle at 50% 90%, rgba(34,211,238,0.16), transparent 30%),
+      linear-gradient(180deg, rgba(4,8,24,0.86), rgba(7,10,30,0.94)) !important;
+    overflow:hidden;
+  }
+
+  .landing::before,
+  .landing::after{
+    content:"";
+    position:absolute;
+    inset:auto;
+    width:420px;
+    height:420px;
+    border-radius:999px;
+    filter:blur(44px);
+    pointer-events:none;
+    mix-blend-mode:screen;
+    opacity:.5;
+    animation:auroraShift 9s ease-in-out infinite;
+  }
+
+  .landing::before{
+    left:-100px;
+    top:-90px;
+    background:radial-gradient(circle, rgba(59,130,246,0.40) 0%, rgba(59,130,246,0) 68%);
+  }
+
+  .landing::after{
+    right:-80px;
+    bottom:-120px;
+    background:radial-gradient(circle, rgba(168,85,247,0.38) 0%, rgba(168,85,247,0) 72%);
+    animation-duration:11s;
+  }
+
+  .landing-card{
+    position:relative;
+    overflow:hidden;
+    background:
+      linear-gradient(145deg, rgba(15,23,42,0.86), rgba(35,20,70,0.82) 52%, rgba(12,56,112,0.72)) !important;
+    border:1px solid rgba(191,219,254,0.18) !important;
+    box-shadow:
+      0 28px 80px rgba(2,6,23,0.58),
+      inset 0 1px 0 rgba(255,255,255,0.10),
+      0 0 0 1px rgba(96,165,250,0.08);
+    animation:floatSoft 6.2s ease-in-out infinite, glowPulse 5.5s ease-in-out infinite;
+  }
+
+  .landing-card::before{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(125,211,252,0.20), transparent 26%),
+      radial-gradient(circle at 82% 16%, rgba(192,132,252,0.20), transparent 24%),
+      linear-gradient(135deg, rgba(59,130,246,0.18), rgba(147,51,234,0.12), rgba(34,211,238,0.14));
+    z-index:0;
+    opacity:.95;
+  }
+
+  .landing-card::after{
+    content:"";
+    position:absolute;
+    top:-20%;
+    left:-40%;
+    width:35%;
+    height:150%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.24), transparent);
+    animation:shineSweep 5.8s ease-in-out infinite;
+    z-index:0;
+    pointer-events:none;
+  }
+
+  .landing-card > *{
+    position:relative;
+    z-index:1;
+  }
+
+  .landing-card.landing-exit{
+    animation:none;
+    transform:scale(.97);
+    opacity:0;
+    transition:all .28s ease;
+  }
+
+  .landing-hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+    text-align:left;
+  }
+
+  .landing-copy{
+    flex:1 1 320px;
+  }
+
+  .landing-copy h1{
+    margin:0;
+    font-size:34px;
+    line-height:1.08;
+    letter-spacing:-0.03em;
+    background:linear-gradient(90deg, #ffffff 0%, #dbeafe 42%, #c4b5fd 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .landing-copy .tiny{
+    color:#dbeafe;
+  }
+
+  .landing-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid rgba(191,219,254,0.16);
+    background:linear-gradient(135deg, rgba(59,130,246,0.18), rgba(168,85,247,0.18));
+    color:#eff6ff;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:.02em;
+    margin-bottom:14px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);
+  }
+
+  .landing-glass{
+    min-width:190px;
+    flex:0 0 210px;
+    padding:18px;
+    border-radius:22px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+    border:1px solid rgba(255,255,255,0.14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);
+    text-align:left;
+  }
+
+  .landing-glass .tiny{
+    color:#cbd5e1;
+  }
+
+  .landing-mini-stats{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:12px;
+  }
+
+  .landing-stat{
+    padding:14px;
+    border-radius:18px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
+    border:1px solid rgba(255,255,255,0.10);
+    text-align:left;
+    transition:transform .22s ease, border-color .22s ease, background .22s ease;
+  }
+
+  .landing-stat:hover{
+    transform:translateY(-3px);
+    border-color:rgba(147,197,253,0.28);
+    background:linear-gradient(180deg, rgba(96,165,250,0.12), rgba(168,85,247,0.08));
+  }
+
+  .landing-stat strong{
+    display:block;
+    margin-top:8px;
+    font-size:16px;
+    color:#f8fbff;
+  }
+
+  .landing-actions{
+    margin-top:22px;
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .landing-actions .btn,
+  .landing-actions .ghost{
+    min-width:170px;
+    min-height:52px;
+    border-radius:18px;
+  }
+
+  .landing-actions .btn{
+    background:linear-gradient(135deg, #2563eb, #7c3aed, #8b5cf6);
+    box-shadow:0 16px 34px rgba(37,99,235,0.26), 0 10px 26px rgba(124,58,237,0.22);
+  }
+
+  .landing-actions .ghost{
+    background:rgba(255,255,255,0.06);
+    border-color:rgba(191,219,254,0.16);
+    color:#f3f8ff;
+  }
+
+  .landing-actions .btn.selected,
+  .landing-actions .ghost.selected{
+    transform:translateY(-2px) scale(.98);
+    box-shadow:0 0 0 4px rgba(96,165,250,0.18), 0 18px 42px rgba(59,130,246,0.28);
+  }
+
+  .landing-note{
+    margin-top:16px;
+    color:#cbd5e1;
+  }
+
+  .btn,
+  .cta,
+  .ghost,
+  .nav button,
+  .tile,
+  input,
+  textarea,
+  select,
+  .avatar-btn,
+  .account-menu,
+  .pill,
+  .landing-stat{
+    position:relative;
+    transition:
+      transform .22s ease,
+      box-shadow .22s ease,
+      border-color .22s ease,
+      background .22s ease,
+      filter .22s ease;
+  }
+
+  .btn:hover,
+  .cta:hover,
+  .ghost:hover,
+  .nav button:hover,
+  .tile:hover,
+  .avatar-btn:hover{
+    filter:brightness(1.03);
+  }
+
+  .btn:focus-visible,
+  .cta:focus-visible,
+  .ghost:focus-visible,
+  .nav button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  .avatar-btn:focus-visible{
+    outline:none;
+    box-shadow:0 0 0 4px rgba(96,165,250,0.18), 0 0 0 1px rgba(147,197,253,0.22);
+  }
+
+  .btn:active,
+  .cta:active,
+  .ghost:active,
+  .nav button:active,
+  .tile:active,
+  .avatar-btn:active{
+    transform:translateY(1px) scale(.985);
+  }
+
+  .pulse-hover:hover{
+    box-shadow:0 18px 36px rgba(37,99,235,0.24), 0 16px 34px rgba(124,58,237,0.18);
+  }
+
+  .fx-ripple{
+    position:absolute;
+    width:16px;
+    height:16px;
+    border-radius:999px;
+    background:radial-gradient(circle, rgba(255,255,255,0.52) 0%, rgba(191,219,254,0.22) 50%, transparent 68%);
+    transform:translate(-50%, -50%) scale(0);
+    pointer-events:none;
+    animation:rippleOut .72s ease-out forwards;
+    z-index:2;
+  }
+
+  .auth-shell{
+    margin-top:16px;
+  }
+
+  .auth-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:18px;
+  }
+
+  .auth-side,
+  .auth-card{
+    min-height:100%;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:26px;
+    padding:24px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    position:relative;
+  }
+
+  .auth-side{
+    background:
+      radial-gradient(circle at top right, rgba(59,130,246,0.22), transparent 25%),
+      linear-gradient(145deg, rgba(14,28,56,0.92), rgba(52,24,86,0.80));
+  }
+
+  .auth-side::after{
+    content:"";
+    position:absolute;
+    inset:auto -20% -40% auto;
+    width:220px;
+    height:220px;
+    border-radius:999px;
+    background:radial-gradient(circle, rgba(34,211,238,0.18), transparent 70%);
+    filter:blur(14px);
+    pointer-events:none;
+  }
+
+  .auth-label{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 12px;
+    border-radius:999px;
+    background:linear-gradient(135deg, rgba(59,130,246,0.18), rgba(168,85,247,0.16));
+    border:1px solid rgba(191,219,254,0.16);
+    color:#eff6ff;
+    font-weight:800;
+    font-size:12px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+  }
+
+  .auth-side h3{
+    font-size:30px;
+    line-height:1.15;
+    margin:16px 0 10px;
+    letter-spacing:-.03em;
+  }
+
+  .auth-list{
+    margin:18px 0 0;
+    padding:0;
+    list-style:none;
+    display:grid;
+    gap:10px;
+  }
+
+  .auth-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    color:#dbeafe;
+    line-height:1.65;
+  }
+
+  .auth-list li span{
+    width:26px;
+    height:26px;
+    flex:0 0 26px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:999px;
+    background:linear-gradient(135deg, rgba(59,130,246,0.28), rgba(168,85,247,0.24));
+    border:1px solid rgba(191,219,254,0.14);
+    font-weight:800;
+    color:#fff;
+  }
+
+  .auth-card h3{
+    margin:0 0 6px;
+    font-size:28px;
+    letter-spacing:-.02em;
+  }
+
+  .auth-card .tiny{
+    color:#cbd5e1;
+  }
+
+  .auth-actions{
+    margin-top:16px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+
+  .auth-actions .btn,
+  .auth-actions .ghost{
+    min-width:156px;
+  }
+
+  .success-shell{
+    position:relative;
+    overflow:hidden;
+    padding-top:8px;
+  }
+
+  .success-shell::before{
+    content:"";
+    position:absolute;
+    inset:-30% -10% auto;
+    height:170px;
+    background:radial-gradient(circle, rgba(74,222,128,0.22), transparent 60%);
+    pointer-events:none;
+  }
+
+  .success-icon{
+    width:84px;
+    height:84px;
+    margin:0 auto 16px;
+    border-radius:999px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:36px;
+    background:linear-gradient(135deg, rgba(34,197,94,0.28), rgba(96,165,250,0.20));
+    border:1px solid rgba(134,239,172,0.24);
+    box-shadow:0 18px 42px rgba(34,197,94,0.18);
+    animation:successPop .52s ease both;
+  }
+
+  .success-title{
+    text-align:center;
+    margin:0;
+    font-size:30px;
+    letter-spacing:-.03em;
+    background:linear-gradient(90deg, #fff, #bbf7d0);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .success-sub{
+    text-align:center;
+    margin:10px 0 18px;
+    color:#d1fae5;
+    line-height:1.7;
+  }
+
+  .success-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:12px;
+    margin:18px 0;
+  }
+
+  .success-box{
+    padding:14px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,0.10);
+    background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  }
+
+  .success-confetti{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+  }
+
+  .success-confetti span{
+    position:absolute;
+    top:6px;
+    width:10px;
+    height:18px;
+    border-radius:999px;
+    opacity:0;
+    background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(191,219,254,0.2));
+    animation:confettiDrop 1.55s ease-in forwards;
+  }
+
+  .success-confetti span:nth-child(odd){
+    background:linear-gradient(180deg, rgba(167,139,250,0.92), rgba(59,130,246,0.18));
+  }
+
+  .success-confetti span:nth-child(1){ left:8%; animation-delay:.05s; }
+  .success-confetti span:nth-child(2){ left:16%; animation-delay:.18s; }
+  .success-confetti span:nth-child(3){ left:24%; animation-delay:.12s; }
+  .success-confetti span:nth-child(4){ left:33%; animation-delay:.28s; }
+  .success-confetti span:nth-child(5){ left:41%; animation-delay:.06s; }
+  .success-confetti span:nth-child(6){ left:52%; animation-delay:.22s; }
+  .success-confetti span:nth-child(7){ left:61%; animation-delay:.10s; }
+  .success-confetti span:nth-child(8){ left:71%; animation-delay:.25s; }
+  .success-confetti span:nth-child(9){ left:80%; animation-delay:.08s; }
+  .success-confetti span:nth-child(10){ left:89%; animation-delay:.18s; }
+
+  @media (max-width:900px){
+    .landing-hero{
+      align-items:flex-start;
+      text-align:left;
+    }
+
+    .landing-copy h1{
+      font-size:28px;
+    }
+
+    .landing-glass{
+      width:100%;
+      flex:1 1 auto;
+    }
+
+    .landing-mini-stats,
+    .success-grid,
+    .auth-grid{
+      grid-template-columns:1fr;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Landing overlay: yêu cầu đăng nhập trước khi vào trong -->
+<div id="landing" class="landing" aria-hidden="false" style="position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center; padding:20px;">
+  <div class="landing-card card" role="dialog" aria-modal="true" style="width:100%; max-width:760px; text-align:center;">
+    <div class="landing-hero">
+      <div class="landing-copy">
+        <div class="landing-badge">⚡ Vu Quoc Khanh Xin Chao</div>
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="logo-lg" style="width:86px;height:86px;">
+            <img src="aaa.jpg" alt="Logo Khánh" style="width:100%;height:100%;object-fit:contain;">
+          </div>
+          <div style="text-align:left;">
+            <h1>Chào mừng đến với Shop Key</h1>
+            <div class="tiny" style="margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="landing-glass">
+        <div class="tiny">Trạng thái hệ thống</div>
+        <div style="font-size:22px; font-weight:900; margin-top:6px;">Sẵn sàng mua hàng</div>
+        <div class="tiny" style="margin-top:8px; line-height:1.7;">Hiệu ứng hover, focus, click và thông báo mua thành công đã được làm nổi bật hơn.</div>
+      </div>
+    </div>
+
+    <div class="landing-mini-stats">
+      <div class="landing-stat">
+        <div class="tiny">GIỚi THIỆU NGƯỜI MUA </div>
+        <strong>ĐƯỢC FREE KEY  </strong>
+      </div>
+      <div class="landing-stat">
+        <div class="tiny">KHI MUA</div>
+        <strong>LIÊN HỆ LINK TELE VÀO BOX HỖ TRỢ 24/24</strong>
+      </div>
+      <div class="landing-stat">
+        <div class="tiny">KHI MUA TREN 10 KEY ĐƯỢC LẤY GIÁ RẺ 50%</div>
+        <strong>BẢO MẬT AN TOÀN </strong>
+      </div>
+    </div>
+
+    <div class="landing-actions">
+      <button class="btn pulse-hover" onclick="enterFromLanding('Đăng nhập', this)">Đăng nhập</button>
+      <button class="ghost pulse-hover" onclick="enterFromLanding('Đăng ký', this)">Đăng ký</button>
+    </div>
+    <div class="landing-note tiny">Nếu bạn là khách hoặc muốn thử xem trước, có thể tạo tài khoản mới trong vài giây.</div>
+  </div>
+</div>
+
+<div class="three-dot" title="Mở menu">
+  <button id="openNav" aria-label="Mở thanh điều hướng">
+    <span class="dotline">⋯</span>
+  </button>
+</div>
+
+<!-- Mobile nav and overlay -->
+<div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <div class="close"><button onclick="toggleMobileNav(false)" class="ghost">Đóng ✕</button></div>
+  <div class="brand" style="margin-bottom:10px;">
+    <div class="logo">
+      <img src="aaa.jpg" alt="Logo Khánh">
+    </div>
+    <div>
+      <h3 style="margin:0;font-size:16px">SHOP KEY VU QUOC KHANH</h3>
+      <div class="tiny"></div>
+    </div>
+  </div>
+  <div style="margin-top:14px;">
+    <div class="nav" id="mobileNavList"></div>
+  </div>
+
+  <!-- Mobile account footer (near bottom of menu) -->
+  <div class="mobile-account-footer" id="mobileAccountFooter" aria-hidden="true">
+    <div class="mobile-account-left">
+      <div class="mobile-avatar" id="mobileAvatar">U</div>
+      <div class="mobile-account-info">
+        <div id="mobileAccName" style="font-weight:700; font-size:14px;">Khách</div>
+        <div class="tiny" style="margin-top:4px;">Số dư: <span id="mobileAccBalance" class="kbd">0₫</span></div>
+      </div>
+    </div>
+    <div class="mobile-account-actions">
+      <button class="ghost" onclick="navigateTo('Nạp tiền'); toggleMobileNav(false)">Nạp</button>
+      <button class="cta" id="mobileLogoutBtn">Đăng xuất</button>
+    </div>
+  </div>
+</div>
+
+<div id="mobileNavOverlay" class="mobile-nav-overlay" onclick="toggleMobileNav(false)" aria-hidden="true"></div>
+
+<div class="wrap">
+  <aside class="left" id="leftCol">
+    <div>
+      <div class="brand">
+        <div class="logo" id="leftLogo">
+          <img src="aaa.jpg" alt="Logo Khánh">
+        </div>
+        <div>
+          <h1>Vũ Quốc Khánh</h1>
+          <div class="sub">Shop Key Premium</div>
+        </div>
+      </div>
+
+      <div class="nav" id="navList" style="margin-top:18px;"></div>
+
+      <div class="meta" id="leftMeta">
+        <div>Liên hệ: <a href="https://t.me/+EGNDhYoGHFwxMWVl" target="_blank" style="color:#f5d0fe; text-decoration:none; font-weight:700;">Telegram</a></div>
+        <div style="margin-top:8px;">Hỗ trợ tự động nếu có lỗi phát sinh.</div>
+      </div>
+    </div>
+
+    <!-- Bottom-left: account area + quick login button (desktop) -->
+    <div class="bottom-left">
+      <div>
+        <div class="tiny">Tài khoản</div>
+        <div id="userSummary" style="margin-top:8px;">
+          <div class="pill">Chưa đăng nhập</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:10px;">
+        <!-- Account area: avatar + dropdown (desktop) -->
+        <div id="accountArea" style="display:none; position:relative;">
+          <button id="accountBtn" class="avatar-btn" aria-haspopup="true" aria-expanded="false">
+            <span id="avatarEl" class="avatar">VK</span>
+          </button>
+
+          <div id="accountMenu" class="account-menu" aria-hidden="true">
+            <div class="account-info">
+              <strong id="accName">Tên</strong>
+              <div class="tiny">Số dư: <span id="accBalance" class="kbd">0₫</span></div>
+            </div>
+            <div class="account-actions">
+              <button class="ghost" onclick="navigateTo('Nạp tiền'); toggleAccountMenu(false)">Nạp tiền</button>
+              <button class="ghost" onclick="navigateTo('Đơn hàng'); toggleAccountMenu(false)">Đơn hàng</button>
+              <button class="cta logout-btn" onclick="confirmLogout()">Đăng xuất</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick login/logout button -->
+        <div>
+          <button class="cta" id="btnLoginShort">Đăng nhập</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <section class="card" id="pageContent"></section>
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-database-compat.js"></script>
+<script>
+const TELEGRAM_LINK = "https://t.me/+EGNDhYoGHFwxMWVl";
+
+const SHOP_SYNC_BOOTSTRAP = window.SHOP_SYNC_BOOTSTRAP || {
+  firebase: {
+    apiKey: "AIzaSyA8U0vTm8VeSOoqZLzlJ12B3USVGKODFis",
+    authDomain: "vuquockhanhk-key.firebaseapp.com",
+    databaseURL: "https://vuquockhanhk-key-default-rtdb.firebaseio.com",
+    projectId: "vuquockhanhk-key",
+    storageBucket: "vuquockhanhk-key.firebasestorage.app",
+    messagingSenderId: "243092953463",
+    appId: "1:243092953463:web:194619859aeebcb6aea972",
+    measurementId: "G-VZ1EC8SMKY"
+  },
+  shopPath: "shops/vuquockhanh-key"
+};
+
+function genId(){ return 'id_' + Math.random().toString(36).slice(2,9); }
+function deepClone(v){ return JSON.parse(JSON.stringify(v)); }
+
+const PREFERRED_ADMIN = {
+  username:'vuquockhanh',
+  pwdHash:'khanh3082006',
+  display:'Vũ Quốc Khánh',
+  isAdmin:true,
+  balance:0
+};
+
+function ensurePreferredAdminAccount(users){
+  const list = Array.isArray(users) ? deepClone(users) : [];
+  const now = Date.now();
+  const normalized = list.map(u => ({...u}));
+  const existing = normalized.find(u => (u.username || '').toLowerCase() === PREFERRED_ADMIN.username.toLowerCase());
+  if(existing){
+    existing.username = PREFERRED_ADMIN.username;
+    existing.pwdHash = PREFERRED_ADMIN.pwdHash;
+    existing.display = PREFERRED_ADMIN.display;
+    existing.isAdmin = true;
+    if(typeof existing.balance !== 'number') existing.balance = 0;
+    if(!existing.createdAt) existing.createdAt = now;
+  }else{
+    normalized.unshift({
+      id: genId(),
+      username: PREFERRED_ADMIN.username,
+      pwdHash: PREFERRED_ADMIN.pwdHash,
+      display: PREFERRED_ADMIN.display,
+      isAdmin:true,
+      createdAt: now,
+      balance:0
+    });
+  }
+  return normalized;
+}
+
+function createDefaultStore(){
+  const admin = {id: genId(), username:PREFERRED_ADMIN.username, pwdHash:PREFERRED_ADMIN.pwdHash, display:PREFERRED_ADMIN.display, isAdmin:true, createdAt: Date.now(), balance:0};
+  return {
+    users: [admin],
+    keys: [
+      {id:genId(), name:'Key GPT Pro - 30 ngày', price:199000, stock:2, note:'Full access', codes:['PRO-ABC-123','PRO-XYZ-456'], createdAt: Date.now()},
+      {id:genId(), name:'Key GPT Lite - 7 ngày', price:59000, stock:3, note:'Dùng thử', codes:['LITE-1-234','LITE-2-345','LITE-3-456'], createdAt: Date.now()}
+    ],
+    orders: [],
+    meta: { version: 2, updatedAt: Date.now(), source: 'seed' }
+  };
+}
+
+function normalizeStoreData(raw){
+  const fallback = createDefaultStore();
+  const safe = raw && typeof raw === 'object' ? raw : {};
+  return {
+    users: Array.isArray(safe.users) && safe.users.length ? safe.users : fallback.users,
+    keys: Array.isArray(safe.keys) && safe.keys.length ? safe.keys : fallback.keys,
+    orders: Array.isArray(safe.orders) ? safe.orders : [],
+    meta: {
+      version: 2,
+      updatedAt: safe.meta && safe.meta.updatedAt ? safe.meta.updatedAt : Date.now(),
+      source: safe.meta && safe.meta.source ? safe.meta.source : 'local'
+    }
+  };
+}
+
+function normalizeSyncConfig(cfg){
+  if(!cfg || typeof cfg !== 'object') return null;
+  if(cfg.firebase && typeof cfg.firebase === 'object'){
+    return { firebase: cfg.firebase, shopPath: (cfg.shopPath || 'shops/vuquockhanh-key') };
+  }
+  return { firebase: cfg, shopPath: (cfg.shopPath || 'shops/vuquockhanh-key') };
+}
+
+function isValidFirebaseConfig(cfg){
+  return !!(cfg && cfg.apiKey && cfg.projectId && cfg.databaseURL);
+}
+
+function getBootstrapSyncConfig(){
+  const cfg = normalizeSyncConfig(SHOP_SYNC_BOOTSTRAP);
+  if(cfg && isValidFirebaseConfig(cfg.firebase)) return cfg;
+  return null;
+}
+
+/* --- DB helper + sync nhiều máy --- */
+const DB = {
+  usersKey: 'shop_users_v3',
+  sessionKey: 'shop_session_v3',
+  keysKey: 'shop_keys_v3',
+  ordersKey: 'shop_orders_v3',
+  metaKey: 'shop_meta_v3',
+  syncConfigKey: 'shop_sync_config_v1',
+  cache: { users: [], keys: [], orders: [], session: null, meta: {} },
+  firebaseApp: null,
+  firebaseDb: null,
+  rootRef: null,
+  syncEnabled: false,
+  syncConnected: false,
+  initialRemoteHandled: false,
+  lastSyncError: '',
+
+  initLocalSeed(){
+    const seed = createDefaultStore();
+    const existingUsers = JSON.parse(localStorage.getItem(this.usersKey)||'null');
+    localStorage.setItem(this.usersKey, JSON.stringify(ensurePreferredAdminAccount(existingUsers && existingUsers.length ? existingUsers : seed.users)));
+    if(!localStorage.getItem(this.keysKey)) localStorage.setItem(this.keysKey, JSON.stringify(seed.keys));
+    if(!localStorage.getItem(this.ordersKey)) localStorage.setItem(this.ordersKey, JSON.stringify(seed.orders));
+    if(!localStorage.getItem(this.metaKey)) localStorage.setItem(this.metaKey, JSON.stringify(seed.meta));
+  },
+
+  loadLocal(){
+    this.cache.users = JSON.parse(localStorage.getItem(this.usersKey)||'[]');
+    this.cache.keys = JSON.parse(localStorage.getItem(this.keysKey)||'[]');
+    this.cache.orders = JSON.parse(localStorage.getItem(this.ordersKey)||'[]');
+    this.cache.session = JSON.parse(localStorage.getItem(this.sessionKey)||'null');
+    this.cache.meta = JSON.parse(localStorage.getItem(this.metaKey)||'{}');
+  },
+
+  persistLocal(){
+    localStorage.setItem(this.usersKey, JSON.stringify(this.cache.users || []));
+    localStorage.setItem(this.keysKey, JSON.stringify(this.cache.keys || []));
+    localStorage.setItem(this.ordersKey, JSON.stringify(this.cache.orders || []));
+    localStorage.setItem(this.metaKey, JSON.stringify(this.cache.meta || {}));
+    localStorage.setItem(this.sessionKey, JSON.stringify(this.cache.session || null));
+  },
+
+  users(){ return Array.isArray(this.cache.users) ? this.cache.users : []; },
+  session(){ return this.cache.session || null; },
+  keys(){ return Array.isArray(this.cache.keys) ? this.cache.keys : []; },
+  orders(){ return Array.isArray(this.cache.orders) ? this.cache.orders : []; },
+
+  saveUsers(u){
+    this.cache.users = ensurePreferredAdminAccount(u || []);
+    this.cache.meta = { version: 2, updatedAt: Date.now(), source: 'users' };
+    this.persistLocal();
+    this.pushRemote('users').catch(err => console.warn('Đẩy users lên Firebase thất bại:', err));
+  },
+  saveSession(s){
+    this.cache.session = s || null;
+    localStorage.setItem(this.sessionKey, JSON.stringify(this.cache.session));
+  },
+  saveKeys(k){
+    this.cache.keys = deepClone(k || []);
+    this.cache.meta = { version: 2, updatedAt: Date.now(), source: 'keys' };
+    this.persistLocal();
+    this.pushRemote('keys').catch(err => console.warn('Đẩy keys lên Firebase thất bại:', err));
+  },
+  saveOrders(o){
+    this.cache.orders = deepClone(o || []);
+    this.cache.meta = { version: 2, updatedAt: Date.now(), source: 'orders' };
+    this.persistLocal();
+    this.pushRemote('orders').catch(err => console.warn('Đẩy orders lên Firebase thất bại:', err));
+  },
+
+  getSyncConfig(){
+    let fromLocal = null;
+    try{ fromLocal = normalizeSyncConfig(JSON.parse(localStorage.getItem(this.syncConfigKey)||'null')); }catch(err){ fromLocal = null; }
+    if(fromLocal && isValidFirebaseConfig(fromLocal.firebase)) return fromLocal;
+    return getBootstrapSyncConfig();
+  },
+
+  saveSyncConfig(cfg){
+    const normalized = normalizeSyncConfig(cfg);
+    localStorage.setItem(this.syncConfigKey, JSON.stringify(normalized));
+  },
+
+  clearSyncConfig(){
+    localStorage.removeItem(this.syncConfigKey);
+  },
+
+  getSyncPath(){
+    const cfg = this.getSyncConfig();
+    const raw = cfg && cfg.shopPath ? cfg.shopPath : 'shops/vuquockhanh-key';
+    return String(raw).replace(/^\/+|\/+$/g,'') || 'shops/vuquockhanh-key';
+  },
+
+  isSyncConfigured(){
+    const cfg = this.getSyncConfig();
+    return !!(cfg && isValidFirebaseConfig(cfg.firebase));
+  },
+
+  syncStateText(){
+    if(!this.isSyncConfigured()) return 'Chưa cấu hình Firebase';
+    if(this.syncConnected) return 'Đang đồng bộ nhiều máy';
+    return this.lastSyncError ? ('Lỗi: ' + this.lastSyncError) : 'Đã cấu hình nhưng chưa kết nối';
+  },
+
+  async init(){
+    this.initLocalSeed();
+    this.loadLocal();
+    const normalized = normalizeStoreData({ users:this.cache.users, keys:this.cache.keys, orders:this.cache.orders, meta:this.cache.meta });
+    this.cache.users = ensurePreferredAdminAccount(normalized.users);
+    this.cache.keys = normalized.keys;
+    this.cache.orders = normalized.orders;
+    this.cache.meta = normalized.meta;
+    this.persistLocal();
+    if(this.isSyncConfigured()){
+      await this.connectSync();
+    }
+  },
+
+  async connectSync(){
+    if(!this.isSyncConfigured()){
+      this.syncEnabled = false;
+      this.syncConnected = false;
+      this.lastSyncError = '';
+      updateSyncStatusUI();
+      return {ok:false, message:'Chưa có cấu hình Firebase hợp lệ.'};
+    }
+
+    if(!window.firebase || !firebase.initializeApp){
+      this.syncConnected = false;
+      this.lastSyncError = 'Không tải được Firebase SDK';
+      updateSyncStatusUI();
+      return {ok:false, message:this.lastSyncError};
+    }
+
+    const cfg = this.getSyncConfig();
+    this.syncEnabled = true;
+    this.lastSyncError = '';
+
+    try{
+      if(this.rootRef) this.rootRef.off();
+    }catch(err){}
+
+    try{
+      const appName = ('shop-sync-' + btoa(this.getSyncPath()).replace(/[^a-zA-Z0-9]/g,'').slice(0,24)) || 'shop-sync-main';
+      this.firebaseApp = firebase.apps.find(app => app.name === appName) || firebase.initializeApp(cfg.firebase, appName);
+      this.firebaseDb = this.firebaseApp.database();
+      this.rootRef = this.firebaseDb.ref(this.getSyncPath());
+
+      const snap = await this.rootRef.once('value');
+      if(snap.exists()){
+        this.applyRemoteData(snap.val(), { fromRemote: true, silent: true });
+      }else{
+        await this.pushRemote('seed');
+      }
+
+      this.rootRef.off();
+      this.rootRef.on('value', snapshot => {
+        if(!snapshot.exists()) return;
+        this.applyRemoteData(snapshot.val(), { fromRemote: true, silent: !this.initialRemoteHandled });
+        this.initialRemoteHandled = true;
+      }, err => {
+        console.error('Firebase listener lỗi:', err);
+        this.syncConnected = false;
+        this.lastSyncError = err && err.message ? err.message : 'Mất kết nối realtime';
+        updateSyncStatusUI();
+      });
+
+      this.syncConnected = true;
+      this.lastSyncError = '';
+      updateSyncStatusUI();
+      return {ok:true, message:'Đã kết nối Firebase Realtime Database.'};
+    }catch(err){
+      console.error('Kết nối Firebase lỗi:', err);
+      this.syncConnected = false;
+      this.lastSyncError = err && err.message ? err.message : 'Kết nối Firebase thất bại';
+      updateSyncStatusUI();
+      return {ok:false, message:this.lastSyncError};
+    }
+  },
+
+  disconnectSync(){
+    try{ if(this.rootRef) this.rootRef.off(); }catch(err){}
+    this.rootRef = null;
+    this.firebaseDb = null;
+    this.syncConnected = false;
+    this.lastSyncError = '';
+    updateSyncStatusUI();
+  },
+
+  applyRemoteData(raw, options = {}){
+    const before = JSON.stringify({ users:this.users(), keys:this.keys(), orders:this.orders() });
+    const normalized = normalizeStoreData(raw);
+    this.cache.users = ensurePreferredAdminAccount(normalized.users);
+    this.cache.keys = deepClone(normalized.keys);
+    this.cache.orders = deepClone(normalized.orders);
+    this.cache.meta = deepClone(normalized.meta);
+    this.persistLocal();
+
+    const after = JSON.stringify({ users:this.users(), keys:this.keys(), orders:this.orders() });
+    const changed = before !== after;
+
+    if(changed){
+      const sess = this.session();
+      if(sess && !this.users().find(u => u.id === sess.userId)){
+        this.saveSession(null);
+      }
+      if(options.fromRemote && !options.silent){
+        showAdminNotice('Dữ liệu vừa được đồng bộ từ máy khác.');
+      }
+      refreshAfterDataChange();
+    }
+  },
+
+  async ensureFresh(){
+    if(!this.rootRef || !this.syncConnected) return;
+    try{
+      const snap = await this.rootRef.once('value');
+      if(snap.exists()) this.applyRemoteData(snap.val(), { fromRemote: true, silent: true });
+    }catch(err){
+      console.warn('Không thể làm mới dữ liệu từ Firebase:', err);
+    }
+  },
+
+  async pushRemote(reason){
+    if(!this.rootRef || !this.syncConnected) return;
+    const payload = {
+      users: deepClone(this.users()),
+      keys: deepClone(this.keys()),
+      orders: deepClone(this.orders()),
+      meta: {
+        version: 2,
+        source: reason || 'app',
+        updatedAt: firebase.database.ServerValue.TIMESTAMP
+      }
+    };
+    await this.rootRef.set(payload);
+  },
+
+  async commit(mutator, reason){
+    await this.ensureFresh();
+    const draft = {
+      users: deepClone(this.users()),
+      keys: deepClone(this.keys()),
+      orders: deepClone(this.orders())
+    };
+    const result = await mutator(draft);
+    draft.users = ensurePreferredAdminAccount(draft.users);
+    this.cache.users = draft.users;
+    this.cache.keys = draft.keys;
+    this.cache.orders = draft.orders;
+    this.cache.meta = { version: 2, updatedAt: Date.now(), source: reason || 'commit' };
+    this.persistLocal();
+    await this.pushRemote(reason || 'commit');
+    return result;
+  }
+};
+
+
+const BASE_PAGES = ['Trang chủ','Mua hàng','Nạp tiền','Đơn hàng','Video cài đặt','Liên hệ'];
+const GUEST_PAGES = ['Đăng nhập','Đăng ký'];
+
+function getCurrentUser(){
+  const sess = DB.session();
+  if(!sess) return null;
+  return DB.users().find(u => u.id === sess.userId) || null;
+}
+
+function isCurrentAdmin(){
+  const user = getCurrentUser();
+  return !!(user && user.isAdmin);
+}
+
+function getPages(){
+  const user = getCurrentUser();
+  let pages = [...BASE_PAGES];
+
+  if(!user){
+    pages.push(...GUEST_PAGES);
+  }
+
+  if(user && user.isAdmin){
+    pages.push('Admin');
+  }
+
+  return pages;
+}
+
+/* --- Landing control --- */
+function showLanding(){
+  const land = document.getElementById('landing');
+  if(land) land.style.display='flex';
+}
+function hideLanding(){
+  const land = document.getElementById('landing');
+  if(land) land.style.display='none';
+}
+
+/* --- Realtime / notification giữa tab --- */
+let _bc = null;
+function initRealtime(){
+  try{
+    _bc = new BroadcastChannel('shop_channel');
+    _bc.onmessage = e => {
+      const m = e.data;
+      if(m && m.type === 'admin_update') handleAdminUpdate(m.notice);
+    };
+  }catch(e){
+    console.warn('BroadcastChannel không hỗ trợ: ', e);
+    _bc = null;
+  }
+
+  // Lắng nghe storage event (backup / cross-tab)
+  window.addEventListener('storage', function(e){
+    if(e.key === 'shop_admin_update' && e.newValue){
+      try{
+        const notice = JSON.parse(e.newValue);
+        handleAdminUpdate(notice);
+      }catch(err){}
+    }
+  });
+}
+
+function notifyAdminAction(type, data){
+  const notice = {type, data, ts:Date.now(), admin: getCurrentUser()? getCurrentUser().display: null};
+  try{ localStorage.setItem('shop_admin_update', JSON.stringify(notice)); }catch(e){}
+  if(_bc) try{ _bc.postMessage({type:'admin_update', notice}); }catch(e){}
+}
+
+function handleAdminUpdate(notice){
+  if(!notice) return;
+  const t = notice.type;
+  let msg = '';
+  if(t==='addKey') msg = `Admin ${notice.admin || ''} vừa thêm key mới: ${notice.data.name || ''}`;
+  else if(t==='editKey') msg = `Admin ${notice.admin || ''} vừa chỉnh sửa key: ${notice.data.name || ''}`;
+  else if(t==='deleteKey') msg = `Admin ${notice.admin || ''} vừa xóa key: ${notice.data.name || ''}`;
+  else if(t==='addCodes') msg = `Admin ${notice.admin || ''} vừa thêm ${notice.data.count || 0} mã cho: ${notice.data.name || ''}`;
+  else msg = `Có cập nhật từ admin.`;
+
+  showAdminNotice(msg);
+
+  // Cập nhật các phần liên quan trên trang nếu đang mở
+  try{
+    if(document.getElementById('featured')) renderFeatured();
+    if(document.getElementById('shopList')) renderShop(document.getElementById('pageContent'));
+    if(document.getElementById('adminKeyList')) renderAdminKeys();
+    createNavButtons();
+    updateUserSummary();
+  }catch(e){
+    console.warn('Lỗi khi cập nhật sau admin notice:', e);
+  }
+}
+
+function showAdminNotice(msg){
+  if(document.getElementById('adminNotice')) document.getElementById('adminNotice').remove();
+  const d = document.createElement('div');
+  d.id = 'adminNotice';
+  d.style = 'position:fixed; right:20px; top:20px; z-index:400; background:linear-gradient(135deg,var(--accent-3),var(--accent)); padding:12px 16px; border-radius:12px; color:white; box-shadow:0 8px 30px rgba(0,0,0,0.3); font-weight:700;';
+  d.innerHTML = `<span style="margin-right:10px;">${escapeHtml(msg)}</span><button class="ghost" style="margin-left:10px;" onclick="this.parentElement.remove()">Đóng</button>`;
+  document.body.appendChild(d);
+  setTimeout(()=>{ d.remove(); }, 8000);
+}
+
+/* --- UI & routing --- */
+function createNavButtons(){
+  const pages = getPages();
+
+  const nav = document.getElementById('navList');
+  nav.innerHTML='';
+  pages.forEach(p=>{
+    const btn = document.createElement('button');
+    btn.textContent = p;
+    btn.onclick = ()=>navigateTo(p);
+    btn.id = 'nav-'+p.replace(/\s+/g,'_');
+    nav.appendChild(btn);
+  });
+
+  const mnav = document.getElementById('mobileNavList');
+  if(mnav){
+    mnav.innerHTML='';
+    pages.forEach(p=>{
+      const b = document.createElement('button');
+      b.textContent = p;
+      b.className='ghost';
+      b.style.display='block';
+      b.style.marginBottom='8px';
+      b.onclick = ()=>{ toggleMobileNav(false); navigateTo(p); };
+      mnav.appendChild(b);
+    });
+  }
+}
+
+document.getElementById('btnLoginShort').onclick = ()=>navigateTo('Đăng nhập');
+document.getElementById('openNav').onclick = ()=>toggleMobileNav(true);
+
+/* --- Mobile nav open/close + overlay --- */
+function toggleMobileNav(force){
+  const el = document.getElementById('mobileNav');
+  const overlay = document.getElementById('mobileNavOverlay');
+  if(!el) return;
+  const isOpen = el.classList.contains('open');
+  const shouldOpen = (typeof force === 'boolean') ? force : !isOpen;
+
+  if(shouldOpen){
+    el.classList.add('open');
+    el.setAttribute('aria-hidden','false');
+    if(overlay){ overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); }
+    document.body.style.overflow = 'hidden';
+  } else {
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden','true');
+    if(overlay){ overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); }
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' || e.key === 'Esc'){
+    const el = document.getElementById('mobileNav');
+    if(el && el.classList.contains('open')) toggleMobileNav(false);
+  }
+});
+
+/* --- Account menu + Logout UX (desktop) --- */
+function toggleAccountMenu(force){
+  const menu = document.getElementById('accountMenu');
+  const btn = document.getElementById('accountBtn');
+  if(!menu || !btn) return;
+  const willOpen = (typeof force === 'boolean') ? force : !menu.classList.contains('open');
+  if(willOpen){
+    menu.classList.add('open'); menu.setAttribute('aria-hidden','false');
+    btn.setAttribute('aria-expanded','true');
+    setTimeout(()=>{ window.addEventListener('click', accountOutsideListener); }, 10);
+  } else {
+    menu.classList.remove('open'); menu.setAttribute('aria-hidden','true');
+    btn.setAttribute('aria-expanded','false');
+    window.removeEventListener('click', accountOutsideListener);
+  }
+}
+function accountOutsideListener(e){
+  const menu = document.getElementById('accountMenu');
+  const btn = document.getElementById('accountBtn');
+  if(!menu || !btn) return;
+  if(menu.contains(e.target) || btn.contains(e.target)) return;
+  toggleAccountMenu(false);
+}
+
+/* Confirm logout (reuse SwalModal) */
+function confirmLogout(){
+  SwalModal(`
+    <h3 style="margin-top:0">Đăng xuất</h3>
+    <p class="tiny">Bạn có chắc muốn đăng xuất khỏi tài khoản này?</p>
+    <div style="margin-top:14px; display:flex; gap:8px; justify-content:flex-end;">
+      <button class="ghost" onclick="Swal.close()">Hủy</button>
+      <button class="btn" onclick="doLogout(); Swal.close()">Đăng xuất</button>
+    </div>
+  `);
+}
+
+function doLogout(){
+  showToast('Bạn đã đăng xuất', 1400);
+  DB.saveSession(null);
+  updateUserSummary();
+  navigateTo('Trang chủ');
+}
+
+/* small generic toast used for feedback */
+function showToast(msg, timeout){
+  if(document.getElementById('siteToast')) document.getElementById('siteToast').remove();
+  const t = document.createElement('div');
+  t.id = 'siteToast';
+  t.style = 'position:fixed; left:50%; transform:translateX(-50%); bottom:26px; z-index:420; background:linear-gradient(90deg,#7c3aed,#ec4899); color:#fff; padding:10px 16px; border-radius:999px; box-shadow:0 12px 40px rgba(0,0,0,0.45); font-weight:700;';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>{ t.style.transition='opacity .24s ease'; t.style.opacity='0'; setTimeout(()=>t.remove(), 260); }, timeout || 2000);
+}
+
+/* --- Mobile account footer update --- */
+function setMobileAccountFooter(user){
+  const footer = document.getElementById('mobileAccountFooter');
+  const avatar = document.getElementById('mobileAvatar');
+  const nameEl = document.getElementById('mobileAccName');
+  const balEl = document.getElementById('mobileAccBalance');
+  const logoutBtn = document.getElementById('mobileLogoutBtn');
+
+  if(!footer) return;
+
+  if(!user){
+    footer.classList.remove('open');
+    footer.setAttribute('aria-hidden','true');
+    if(avatar) avatar.textContent = 'U';
+    if(nameEl) nameEl.textContent = 'Khách';
+    if(balEl) balEl.textContent = '0₫';
+    if(logoutBtn) logoutBtn.onclick = null;
+    return;
+  }
+
+  footer.classList.add('open');
+  footer.setAttribute('aria-hidden','false');
+
+  let initials = 'U';
+  try{
+    const parts = (user.display||'').split(/\s+/).filter(Boolean);
+    initials = parts.length >=2 ? (parts[0][0] + parts[parts.length-1][0]) : ( (parts[0]||'').slice(0,2) );
+    initials = (initials||'U').toUpperCase();
+  }catch(e){ initials = 'U'; }
+  if(avatar) avatar.textContent = initials;
+
+  if(nameEl) nameEl.textContent = user.display || 'Người dùng';
+  if(balEl) balEl.textContent = (user.balance||0).toLocaleString('vi-VN') + '₫';
+
+  if(logoutBtn){
+    logoutBtn.onclick = function(e){
+      e.stopPropagation();
+      SwalModal(`
+        <h3 style="margin-top:0">Đăng xuất</h3>
+        <p class="tiny">Bạn có chắc muốn đăng xuất khỏi tài khoản này?</p>
+        <div style="margin-top:14px; display:flex; gap:8px; justify-content:flex-end;">
+          <button class="ghost" onclick="Swal.close()">Hủy</button>
+          <button class="btn" onclick="doLogout(); Swal.close()">Đăng xuất</button>
+        </div>
+      `);
+    };
+  }
+}
+
+/* --- updateUserSummary (sửa: chỉ hiển thị tên + số dư ở header/homeUserTop) --- */
+
+function enterFromLanding(page, btn){
+  const landing = document.getElementById('landing');
+  const card = landing?.querySelector('.landing-card');
+
+  if(btn){
+    landing?.querySelectorAll('.landing-actions .btn, .landing-actions .ghost').forEach(el=>el.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  if(card){
+    card.classList.add('landing-exit');
+  }
+
+  setTimeout(()=>{
+    hideLanding();
+    navigateTo(page);
+    if(card) card.classList.remove('landing-exit');
+    if(btn) btn.classList.remove('selected');
+  }, 260);
+}
+
+function createRipple(target, event){
+  if(!target) return;
+  const rect = target.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  ripple.className = 'fx-ripple';
+  ripple.style.left = (event.clientX - rect.left) + 'px';
+  ripple.style.top = (event.clientY - rect.top) + 'px';
+  target.appendChild(ripple);
+  setTimeout(()=>ripple.remove(), 720);
+}
+
+function bootInteractiveFX(){
+  if(document.body.dataset.fxReady === '1') return;
+  document.body.dataset.fxReady = '1';
+
+  document.addEventListener('click', function(e){
+    const target = e.target.closest('.btn, .ghost, .cta, .nav button, .tile, .avatar-btn, .landing-stat');
+    if(!target) return;
+    createRipple(target, e);
+  }, true);
+}
+
+function showPurchaseSuccess(order){
+  const finished = order.status === 'Hoàn thành';
+  const codeHtml = order.codes.map((c, i) => `
+    <div class="success-box">
+      <div class="tiny">Mã ${i+1}</div>
+      <div style="margin-top:8px;">
+        ${c ? `<span class="kbd">${c}</span>` : `<span class="tiny">Đang chờ admin bổ sung mã</span>`}
+      </div>
+    </div>
+  `).join('');
+
+  SwalModal(`
+    <div class="success-shell">
+      <div class="success-confetti">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="success-icon">${finished ? '✓' : '⏳'}</div>
+      <h3 class="success-title">${finished ? 'Mua thành công' : 'Đơn hàng đã tạo'}</h3>
+      <div class="success-sub">
+        ${finished ? 'Hệ thống đã trừ tiền và giao mã ngay cho bạn.' : 'Đơn hàng đã được tạo, một số mã đang chờ admin xử lý.'}
+      </div>
+
+      <div class="success-grid">
+        <div class="success-box">
+          <div class="tiny">Mã đơn</div>
+          <div style="margin-top:8px;"><span class="kbd">${order.id}</span></div>
+        </div>
+        <div class="success-box">
+          <div class="tiny">Tổng thanh toán</div>
+          <div style="margin-top:8px; font-weight:900; font-size:22px;">${formatMoney(order.total)}</div>
+        </div>
+      </div>
+
+      <div class="success-grid">
+        ${codeHtml}
+      </div>
+
+      <div style="margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn" onclick="Swal.close(); navigateTo('Đơn hàng')">Xem đơn hàng</button>
+        <button class="ghost" onclick="Swal.close()">Đóng</button>
+      </div>
+    </div>
+  `);
+}
+
+function updateUserSummary(){
+  const sess = DB.session();
+  const el = document.getElementById('userSummary');
+  const accArea = document.getElementById('accountArea');
+  const btn = document.getElementById('btnLoginShort');
+  const leftMeta = document.getElementById('leftMeta');
+  const homeUserTop = document.getElementById('homeUserTop');
+
+  // khi chưa đăng nhập
+  if(!sess){
+    if(el) el.innerHTML = '<div class="pill">Chưa đăng nhập</div>';
+    if(btn){
+      btn.textContent='Đăng nhập';
+      btn.onclick = ()=>navigateTo('Đăng nhập');
+    }
+    if(accArea) accArea.style.display = 'none';
+    createNavButtons();
+    setMobileAccountFooter(null);
+
+    // khôi phục left meta mặc định (không có nút đăng xuất)
+    if(leftMeta) leftMeta.innerHTML = `<div>Liên hệ: <a href="${TELEGRAM_LINK}" target="_blank" style="color:#f5d0fe; text-decoration:none; font-weight:700;">Telegram</a></div>
+      <div style="margin-top:8px;">Hỗ trợ tự động nếu có lỗi phát sinh.</div>`;
+
+    if(homeUserTop) homeUserTop.innerHTML = '<div class="notice">Tối ưu • Mượt • Mobile-PC</div>';
+
+    showLanding(); // hiển thị landing nếu chưa đăng nhập
+    return;
+  }
+
+  const u = DB.users().find(x=>x.id===sess.userId);
+  if(!u) {
+    DB.saveSession(null);
+    updateUserSummary();
+    return;
+  }
+
+  // tóm tắt (bên dưới mục Tài khoản)
+  if(el) el.innerHTML = '<div><strong>'+escapeHtml(u.display)+'</strong><div class="tiny" style="margin-top:6px;">Số dư: <span class="kbd">'+(u.balance||0).toLocaleString('vi-VN')+'₫</span></div></div>';
+
+  // Hiển thị avatar + menu (desktop)
+  if(accArea) accArea.style.display = 'block';
+  const avatarEl = document.getElementById('avatarEl');
+  if(avatarEl) {
+    const parts = (u.display||'').split(/\s+/).filter(Boolean);
+    let initials = parts.length >= 2 ? (parts[0][0] + parts[parts.length-1][0]) : ( (parts[0]||'').slice(0,2) );
+    initials = (initials || 'U').toUpperCase();
+    avatarEl.textContent = initials;
+  }
+  const accName = document.getElementById('accName');
+  if(accName) accName.textContent = u.display || 'Người dùng';
+  const accBalance = document.getElementById('accBalance');
+  if(accBalance) accBalance.textContent = (u.balance||0).toLocaleString('vi-VN') + '₫';
+
+  // nút nhanh
+  if(btn){
+    btn.textContent = 'Đăng xuất';
+    btn.onclick = ()=> confirmLogout();
+  }
+
+  // attach avatar button
+  const accBtn = document.getElementById('accountBtn');
+  if(accBtn){
+    accBtn.onclick = (e)=>{ e.stopPropagation(); toggleAccountMenu(); };
+  }
+
+  // mobile footer
+  setMobileAccountFooter(u);
+
+  // **Cập nhật left meta**: thêm nút đăng xuất
+  if(leftMeta) {
+    leftMeta.innerHTML = `<div>Liên hệ: <a href="${TELEGRAM_LINK}" target="_blank" style="color:#f5d0fe; text-decoration:none; font-weight:700;">Telegram</a></div>
+      <div style="margin-top:8px;">Hỗ trợ tự động nếu có lỗi phát sinh.</div>
+      <div style="margin-top:12px;"><button class="ghost" onclick="confirmLogout()">Đăng xuất</button></div>`;
+  }
+
+  // **Cập nhật phần trên đầu trang chủ** (CHỈ hiển thị tên và số dư)
+  if(homeUserTop){
+    homeUserTop.innerHTML = `<div style="text-align:right;">
+      <div style="font-weight:800">${escapeHtml(u.display)}</div>
+      <div class="tiny" style="margin-top:6px;">Số dư: <span class="kbd">${(u.balance||0).toLocaleString('vi-VN')}₫</span></div>
+    </div>`;
+  }
+
+  createNavButtons();
+  hideLanding(); // ẩn landing khi đã đăng nhập
+}
+
+/* --- Các render và logic khác (giữ nguyên) --- */
+let CURRENT_PAGE = 'Trang chủ';
+
+function refreshAfterDataChange(){
+  updateUserSummary();
+  createNavButtons();
+  updateSyncStatusUI();
+  const fallback = 'Trang chủ';
+  const nextPage = (CURRENT_PAGE && getPages().includes(CURRENT_PAGE)) ? CURRENT_PAGE : fallback;
+  if(document.getElementById('pageContent')) navigateTo(nextPage);
+}
+
+function setActiveNav(page){
+  getPages().forEach(p=>{
+    const btn = document.getElementById('nav-'+p.replace(/\s+/g,'_'));
+    if(btn) btn.classList.toggle('active', p===page);
+  });
+}
+
+function navigateTo(page){
+  const pages = getPages();
+
+  if(!pages.includes(page)){
+    page = 'Trang chủ';
+  }
+
+  CURRENT_PAGE = page;
+
+  if(page === 'Đăng nhập' || page === 'Đăng ký'){
+    hideLanding();
+  }
+
+  setActiveNav(page);
+  const content = document.getElementById('pageContent');
+
+  if(page==='Trang chủ') return renderHome(content);
+  if(page==='Mua hàng') return renderShop(content);
+  if(page==='Nạp tiền') return renderTopUp(content);
+  if(page==='Đơn hàng') return renderOrders(content);
+  if(page==='Video cài đặt') return renderVideos(content);
+  if(page==='Liên hệ') return renderContact(content);
+  if(page==='Đăng nhập') return renderLogin(content);
+  if(page==='Đăng ký') return renderRegister(content);
+  if(page==='Admin') return renderAdmin(content);
+
+  return renderHome(content);
+}
+
+/* --- Rendering functions --- */
+function renderHome(container){
+  container.innerHTML = `
+    <header class="page-head">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="brand-home">
+          <div class="logo-lg">
+            <img src="aaa.jpg" alt="Logo Khánh">
+          </div>
+          <div>
+            <h1>Vũ Quốc Khánh</h1>
+            <div class="tag">Xin chào bạn đến với web key của chúng tôi.</div>
+          </div>
+        </div>
+      </div>
+      <div class="right-actions" style="flex-direction:column; align-items:flex-end;">
+        <div id="homeUserTop">
+          <div class="notice">Tối ưu • Mượt • Mobile-PC</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero-banner">
+      <div>
+        <div class="pill">VIP</div>
+        <h2 style="margin:14px 0 10px; font-size:30px; line-height:1.2;">Shop key </h2>
+        <div class="small" style="max-width:640px; line-height:1.8;"></div>
+        <div class="hero-actions">
+          <button class="btn" onclick="navigateTo('Mua hàng')">Xem sản phẩm</button>
+          <a href="${TELEGRAM_LINK}" target="_blank" class="ghost" style="text-decoration:none;">Liên hệ Telegram</a>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="tiny">Hỗ trợ nhanh</div>
+          <strong>admin bot tự động khi key lỗi</strong>
+        </div>
+        <div class="stat-box">
+          <div class="tiny">An toàn</div>
+          <strong>cân acc chính khi mua</strong>
+        </div>
+        <div class="stat-box">
+          <div class="tiny">Ưu tiên khách mới</div>
+          <strong>giảm giá 20%</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:18px;">
+      <div class="tile">
+        <div class="small">Giới thiệu</div>
+        <h3 style="margin-top:10px; margin-bottom:8px;">Fluorite FF - iOS</h3>
+        <div class="tiny">Thiết kế sản phẩm nổi bật riêng cho thiết bị iOS</div>
+      </div>
+
+      <div class="tile">
+        <div class="small">Điểm nổi bật</div>
+        <ul class="list-clean">
+          <li>Fluorite FF - iOS</li>
+          <li>Pato team ApkMod Orange</li>
+          <li>DRIP CLIENT - APK MOD</li>
+        </ul>
+      </div>
+
+      <div class="tile">
+        <div class="small">Liên hệ nhanh Khi gặp lỗi </div>
+        <div style="margin-top:12px;">
+          <a href="${TELEGRAM_LINK}" target="_blank" class="btn" style="text-decoration:none; display:inline-flex;">Mua ngay qua Telegram</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;" class="card">
+      <h4 style="margin:0 0 8px 0; font-size:18px;">Các gói nổi bật</h4>
+      <div class="tiny">Sản phẩm đang có sẵn trong hệ thống</div>
+      <div id="featured" style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;"></div>
+    </div>
+  `;
+  renderFeatured();
+  // cập nhật user summary nếu đang ở trang chủ (đảm bảo homeUserTop có nội dung)
+  updateUserSummary();
+}
+
+function renderFeatured(){
+  const cont = document.getElementById('featured');
+  cont.innerHTML='';
+  const keys = DB.keys();
+  keys.forEach(k=>{
+    const el = document.createElement('div');
+    el.style.minWidth='240px';
+    el.innerHTML = `
+      <div class="tile">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div><strong>${escapeHtml(k.name)}</strong><div class="tiny" style="margin-top:6px">${escapeHtml(k.note)}</div></div>
+          <div class="price">${formatMoney(k.price)}</div>
+        </div>
+        <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" onclick="startPurchase('${k.id}')">Mua</button>
+          <button class="ghost" onclick="viewKey('${k.id}')">Xem</button>
+        </div>
+      </div>
+    `;
+    cont.appendChild(el);
+  });
+}
+
+function renderShop(container){
+  container.innerHTML = `
+    <header class="page-head">
+      <h2>Thư viện sản phẩm</h2>
+      <div class="tiny">Chọn gói phù hợp với nhu cầu của bạn</div>
+    </header>
+    <div style="margin-top:14px;">
+      <div id="shopList" class="grid"></div>
+    </div>
+  `;
+  const list = document.getElementById('shopList');
+  list.innerHTML='';
+  DB.keys().forEach(k=>{
+    const tile = document.createElement('div');
+    tile.className='tile';
+    tile.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div><strong>${escapeHtml(k.name)}</strong><div class="tiny" style="margin-top:6px;">${escapeHtml(k.note)}</div></div>
+        <div class="price">${formatMoney(k.price)}</div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" onclick="startPurchase('${k.id}')">Mua</button>
+        <button class="ghost" onclick="viewKey('${k.id}')">Chi tiết</button>
+      </div>
+    `;
+    list.appendChild(tile);
+  });
+}
+
+function viewKey(id){
+  const k = DB.keys().find(x=>x.id===id);
+  if(!k) return alert('Không tìm thấy sản phẩm');
+  SwalModal(`
+    <h3 style="margin-top:0">${escapeHtml(k.name)}</h3>
+    <p class="tiny">${escapeHtml(k.note)}</p>
+    <p class="small">Giá: <strong>${formatMoney(k.price)}</strong></p>
+    <p class="small">Còn: <strong>${k.stock}</strong></p>
+    <p class="small">Số mã còn: <strong>${(k.codes? k.codes.length : 0)}</strong></p>
+    <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn" onclick="startPurchase('${k.id}'); Swal.close()">Mua ngay</button>
+      <button class="ghost" onclick="Swal.close()">Đóng</button>
+    </div>
+  `);
+}
+
+function startPurchase(keyId){
+  const sess = DB.session();
+  if(!sess) return navigateTo('Đăng nhập');
+  const k = DB.keys().find(x=>x.id===keyId);
+  if(!k) return alert('Sản phẩm không tồn tại');
+
+  SwalModal(`
+    <div class="auth-shell">
+      <div class="auth-grid" style="grid-template-columns:1fr .92fr;">
+        <div class="auth-side">
+          <div class="auth-label">Xác nhận mua</div>
+          <h3>${escapeHtml(k.name)}</h3>
+          <div class="tiny" style="line-height:1.75;">Hiệu ứng chọn đã được làm mượt hơn. Chỉ cần chọn số lượng và bấm xác nhận để hoàn tất mua hàng.</div>
+          <ul class="auth-list">
+            <li><span>₫</span><div>Giá sản phẩm: <strong>${formatMoney(k.price)}</strong></div></li>
+            <li><span>⌘</span><div>Số mã khả dụng: <strong>${(k.codes ? k.codes.length : 0)}</strong></div></li>
+            <li><span>★</span><div>Tồn kho hiện tại: <strong>${k.stock}</strong></div></li>
+          </ul>
+        </div>
+
+        <div class="auth-card">
+          <h3>Mua ngay</h3>
+          <div class="tiny">Tiền sẽ được trừ trực tiếp từ số dư tài khoản.</div>
+
+          <label style="margin-top:14px">Số lượng</label>
+          <input id="buyQty" type="number" min="1" value="1" />
+
+          <div class="auth-actions">
+            <button class="btn" onclick="confirmPurchase('${k.id}')">Xác nhận mua</button>
+            <button class="ghost" onclick="Swal.close()">Hủy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `);
+}
+
+async function confirmPurchase(keyId){
+  const qty = parseInt(document.getElementById('buyQty').value||1);
+  const sess = DB.session();
+  if(!sess){ Swal.close(); navigateTo('Đăng nhập'); return; }
+  if(qty<1) return alert('Số lượng không hợp lệ');
+
+  let order = null;
+
+  try{
+    await DB.commit((draft) => {
+      const k = draft.keys.find(x=>x.id===keyId);
+      if(!k) throw new Error('Sản phẩm không tồn tại');
+      if(k.stock < qty) throw new Error('Số lượng trong kho không đủ');
+
+      const user = draft.users.find(u=>u.id===sess.userId);
+      if(!user) throw new Error('Phiên đăng nhập đã hết. Vui lòng đăng nhập lại.');
+
+      const total = k.price * qty;
+      if((user.balance||0) < total) throw new Error('Số dư không đủ. Vui lòng nạp tiền.');
+
+      const assigned = [];
+      for(let i=0;i<qty;i++){
+        if(k.codes && k.codes.length>0){
+          assigned.push(k.codes.shift());
+        } else {
+          assigned.push(null);
+        }
+      }
+
+      k.stock -= qty;
+      user.balance = (user.balance || 0) - total;
+
+      order = {
+        id: genId(),
+        userId: user.id,
+        keyId: k.id,
+        keyName: k.name,
+        qty: qty,
+        total: total,
+        createdAt: Date.now(),
+        status: assigned.every(a=>a) ? 'Hoàn thành' : 'Chờ xử lý',
+        codes: assigned
+      };
+
+      draft.orders.push(order);
+    }, 'purchase');
+  }catch(err){
+    alert(err && err.message ? err.message : 'Không thể tạo đơn hàng.');
+    return;
+  }
+
+  DB.saveSession({userId: sess.userId, loggedAt: Date.now()});
+  updateUserSummary();
+  if(CURRENT_PAGE === 'Admin') renderAdmin(document.getElementById('pageContent')); else navigateTo(CURRENT_PAGE || 'Đơn hàng');
+  Swal.close();
+
+  const codesText = order.codes.map((c,i)=> c ? `<div><strong>Mã ${i+1}:</strong> <span class="kbd">${c}</span></div>` : `<div><strong>Mã ${i+1}:</strong> <em>Chưa có mã - admin cần thêm</em></div>`).join('');
+  SwalModal(`
+    <div style="text-align:center; margin-bottom:12px;">
+      <div style="width:72px; height:72px; border-radius:50%; margin:0 auto 12px; background:radial-gradient(circle at 30% 30%, rgba(125,211,252,0.95), rgba(168,85,247,0.95)); display:flex; align-items:center; justify-content:center; box-shadow:0 18px 45px rgba(96,165,250,0.35); font-size:34px;">✓</div>
+      <h3 style="margin:0">Mua thành công</h3>
+      <p class="tiny" style="margin-top:8px">Mã đơn: <span class="kbd">${order.id}</span></p>
+    </div>
+    <div style="margin-top:10px">${codesText}</div>
+    <div style="margin-top:14px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn" onclick="navigateTo('Đơn hàng'); Swal.close()">Xem đơn hàng</button>
+      <button class="ghost" onclick="Swal.close()">Đóng</button>
+    </div>
+  `);
+}
+
+function renderTopUp(container){
+  container.innerHTML = `
+    <header class="page-head">
+      <h2>Nạp tiền</h2>
+      <div class="tiny">Quét mã để chuyển khoản hoặc tạo đơn để admin duyệt</div>
+    </header>
+
+    <div class="topup-layout">
+      <div class="topup-form-card">
+        <div class="small">Số tiền nạp (VNĐ)</div>
+        <div class="form-row">
+          <input id="topupAmount" type="number" placeholder="Nhập số tiền, ví dụ: 100000" />
+          <button class="btn" onclick="doTopUp()">Tạo đơn nạp</button>
+        </div>
+
+        <div class="topup-note">
+          Sau khi bạn chuyển khoản hoặc gửi yêu cầu nạp, admin sẽ kiểm tra và duyệt đơn để cộng tiền vào tài khoản.
+        </div>
+      </div>
+
+      <div class="topup-image-box">
+        <img src="kl.jpg" alt="QR TPBank">
+      </div>
+    </div>
+  `;
+}
+
+async function doTopUp(){
+  await DB.ensureFresh();
+  const val = parseInt(document.getElementById('topupAmount').value || 0);
+  const sess = DB.session();
+  if(!sess) return navigateTo('Đăng nhập');
+  if(val <= 0) return alert('Nhập số tiền hợp lệ');
+
+  const ord = {
+    id: genId(),
+    userId: sess.userId,
+    type:'topup',
+    amount: val,
+    createdAt: Date.now(),
+    status:'Chờ duyệt'
+  };
+
+  const orders = DB.orders();
+  orders.push(ord);
+  DB.saveOrders(orders);
+
+  alert('Đơn nạp đã tạo. Admin sẽ duyệt và cộng tiền cho bạn.');
+  navigateTo('Đơn hàng');
+}
+
+function renderOrders(container){
+  const sess = DB.session();
+  if(!sess) return renderLogin(container, 'Bạn cần đăng nhập để xem đơn hàng.');
+  const orders = DB.orders().filter(o=>o.userId===sess.userId);
+  container.innerHTML = `
+    <header class="page-head"><h2>Đơn hàng của bạn</h2><div class="tiny">Lịch sử mua hàng và nạp tiền</div></header>
+    <div style="margin-top:12px; overflow:auto;">
+      <table class="table">
+        <thead><tr><th>Mã</th><th>Loại</th><th>Số tiền</th><th>Trạng thái</th><th>Thông tin</th><th>Ngày</th></tr></thead>
+        <tbody>
+          ${orders.map(o=>`<tr>
+            <td class="kbd">${o.id}</td>
+            <td>${o.type==='topup' ? 'Nạp tiền' : (o.keyName || 'Mua') }</td>
+            <td>${o.total? formatMoney(o.total) : (o.amount? formatMoney(o.amount):'-')}</td>
+            <td>${o.status || '-'}</td>
+            <td>${o.type==='topup' ? (o.status==='Đã duyệt' ? 'Đã cộng ' + formatMoney(o.amount) : 'Chờ duyệt') : (o.codes ? o.codes.map((c,i)=> c? `<div><strong>Mã ${i+1}:</strong> <span class="kbd">${c}</span></div>` : `<div><strong>Mã ${i+1}:</strong> <em>Chưa có mã</em></div>`).join('') : '-')}</td>
+            <td class="tiny">${new Date(o.createdAt).toLocaleString()}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderVideos(container){
+  container.innerHTML = `
+    <header class="page-head"><h2>Video & hướng dẫn cài đặt</h2></header>
+    <div style="margin-top:12px;">
+      <div class="video-box">
+        <div style="text-align:center;">
+          <div style="font-weight:800; font-size:18px;">Video cài đặt demo</div>
+          <div class="tiny" style="margin-top:10px">Bạn có thể chèn iframe video YouTube hoặc video tự host vào đây.</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderContact(container){
+  container.innerHTML = `
+    <header class="page-head"><h2>Liên hệ</h2><div class="tiny">Kết nối nhanh qua Telegram</div></header>
+    <div style="margin-top:12px;" class="card">
+      <p class="small">Telegram: <a href="${TELEGRAM_LINK}" style="color:#f5d0fe; font-weight:700;">${TELEGRAM_LINK}</a></p>
+      <p class="small">Zalo: 0907584776</p>
+      <p class="tiny">Hoặc gửi tin nhắn trực tiếp tại form bên dưới:</p>
+      <div style="margin-top:8px;">
+        <label>Họ tên</label><input id="contactName" type="text" />
+        <label style="margin-top:8px">Nội dung</label><textarea id="contactMsg" rows="4"></textarea>
+        <div style="margin-top:10px;"><button class="btn" onclick="sendContact()">Gửi</button></div>
+      </div>
+    </div>
+  `;
+}
+
+function sendContact(){
+  const n = document.getElementById('contactName').value||'Khách';
+  const m = document.getElementById('contactMsg').value||'';
+  if(!m) return alert('Nhập nội dung');
+  alert('Cảm ơn '+n+'! Chúng tôi sẽ liên hệ sớm. (Demo)');
+}
+
+function renderLogin(container, note){
+  container.innerHTML = `
+    <header class="page-head"><h2>Đăng nhập</h2><div class="tiny">${note||'Nhập thông tin để đăng nhập'}</div></header>
+    <div class="auth-shell">
+      <div class="auth-grid">
+        <div class="auth-side">
+          <div class="auth-label"></div>
+          <h3>Đăng nhập để vào khu mua hàng nhanh</h3>
+          <div class="tiny" style="line-height:1.8;">Phần đăng nhập đã được làm mới với tông màu tím xanh, glow nhẹ và hiệu ứng khi bấm/chọn rõ ràng hơn.</div>
+
+          <ul class="auth-list">
+            <li><span>✓</span><div>Hiệu ứng hover, focus, click đồng bộ trên nút và ô nhập.</div></li>
+            <li><span>⚡</span><div>Trải nghiệm mượt hơn khi chọn đăng nhập hoặc đăng ký.</div></li>
+            <li><span>★</span><div>Khi mua thành công sẽ có popup xác nhận nổi bật hơn.</div></li>
+          </ul>
+        </div>
+
+        <div class="auth-card">
+          <h3>Chào bạn quay lại</h3>
+          <div class="tiny"></div>
+
+          <label style="margin-top:14px">Tên đăng nhập</label>
+          <input id="loginUser" type="text" placeholder="Nhập tên đăng nhập" />
+
+          <label style="margin-top:10px">Mật khẩu</label>
+          <input id="loginPwd" type="password" placeholder="Nhập mật khẩu" />
+
+          <div class="auth-actions">
+            <button class="btn" onclick="doLogin()">Đăng nhập</button>
+            <button class="ghost" onclick="navigateTo('Đăng ký')">Đăng ký</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function doLogin(){
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPwd').value;
+  if(!u||!p) return alert('Nhập đầy đủ');
+  const users = DB.users();
+  const user = users.find(x => x.username === u);
+  if(!user) return alert('Tài khoản không tồn tại');
+  if(user.pwdHash !== p) return alert('Mật khẩu sai');
+  const session = { userId: user.id, loggedAt: Date.now() };
+  DB.saveSession(session);
+  updateUserSummary();
+  showToast('Đăng nhập thành công', 1800);
+  navigateTo('Trang chủ');
+}
+
+function renderRegister(container){
+  container.innerHTML = `
+    <header class="page-head"><h2>Đăng ký</h2><div class="tiny">Tạo tài khoản mới</div></header>
+    <div class="auth-shell">
+      <div class="auth-grid">
+        <div class="auth-side">
+          <div class="auth-label">Tạo tài khoản</div>
+          <h3>Tham gia nhanh để mua key dễ hơn</h3>
+          <div class="tiny" style="line-height:1.8;">Sau khi tạo tài khoản, bạn có thể nạp tiền, mua hàng và theo dõi đơn ngay trên web.</div>
+
+          <ul class="auth-list">
+            <li><span>1</span><div>💎 Chất lượng vượt trội, giá cả cạnh tranh nhất thị trường</div></li>
+            <li><span>2</span><div>🛡️ Bảo hành uy tín, hỗ trợ tận tâm 24/7</div></li>
+            <li><span>3</span><div>ADMIN CẦN AI CÓ TIK TOK HAY NÊN TẢNG XH LỚN IB ADMIN</div></li>
+          </ul>
+        </div>
+
+        <div class="auth-card">
+          <h3>Đăng ký ngay</h3>
+          <div class="tiny">Điền thông tin cơ bản để tạo tài khoản mới.</div>
+
+          <label style="margin-top:14px">Tên hiển thị</label>
+          <input id="regDisplay" type="text" placeholder="Ví dụ: Nguyễn Văn A" />
+
+          <label style="margin-top:10px">Tên đăng nhập</label>
+          <input id="regUser" type="text" placeholder="Nhập tên đăng nhập" />
+
+          <label style="margin-top:10px">Mật khẩu</label>
+          <input id="regPwd" type="password" placeholder="Nhập mật khẩu" />
+
+          <div class="auth-actions">
+            <button class="btn" onclick="doRegister()">Tạo tài khoản</button>
+            <button class="ghost" onclick="navigateTo('Đăng nhập')">Đăng nhập</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function doRegister(){
+  await DB.ensureFresh();
+  const display = document.getElementById('regDisplay').value.trim();
+  const username = document.getElementById('regUser').value.trim();
+  const pwd = document.getElementById('regPwd').value;
+  if(!display||!username||!pwd) return alert('Nhập đầy đủ thông tin');
+  const users = DB.users();
+  if(users.find(u=>u.username===username)) return alert('Tài khoản đã tồn tại');
+  const newUser = { id: genId(), username, pwdHash: pwd, display, isAdmin:false, createdAt: Date.now(), balance:0 };
+  users.push(newUser);
+  DB.saveUsers(users);
+  showToast('Đăng ký thành công', 1800);
+  navigateTo('Đăng nhập');
+}
+
+/* --- Admin dashboard & actions (sửa để notify) --- */
+function renderAdmin(container){
+  if(!isCurrentAdmin()) {
+    navigateTo('Trang chủ');
+    return;
+  }
+
+  container.innerHTML = `
+    <header class="page-head"><h2>Admin Dashboard</h2><div class="tiny">Quản lý key và đơn hàng</div></header>
+    <div style="margin-top:12px;">
+      ${renderSyncAdminCard()}
+
+      <div style="margin-top:12px;" class="card">
+        <h4>Thêm key mới</h4>
+        <label>Tên</label><input id="adm_name" type="text" />
+        <label style="margin-top:8px">Giá (VNĐ)</label><input id="adm_price" type="number" />
+        <label style="margin-top:8px">Số lượng (stock)</label><input id="adm_stock" type="number" />
+        <label style="margin-top:8px">Ghi chú</label><input id="adm_note" type="text" />
+        <label style="margin-top:8px">Mã key (mỗi dòng 1 mã)</label>
+        <textarea id="adm_codes" rows="4" placeholder="VD: ABC-123-XYZ&#10;DEF-456-GHI"></textarea>
+        <div style="margin-top:12px;">
+          <button class="btn" onclick="adminAddKey()">Thêm</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;" class="card">
+        <h4>Danh sách key</h4>
+        <div style="overflow:auto;">
+          <table class="table">
+            <thead><tr><th>Tên</th><th>Giá</th><th>Số lượng</th><th>Mã còn</th><th>Hành động</th></tr></thead>
+            <tbody id="adminKeyList"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;" class="card">
+        <h4>Đơn hàng & Nạp tiền</h4>
+        <div style="overflow:auto;">
+          <table class="table">
+            <thead><tr><th>Mã</th><th>Người</th><th>Loại</th><th>Tổng/SL</th><th>Trạng thái</th><th>Hành động</th></tr></thead>
+            <tbody id="adminOrdersList"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+  renderAdminKeys();
+  renderAdminOrders();
+  updateSyncStatusUI();
+}
+
+async function adminAddKey(){
+  if(!isCurrentAdmin()) return alert('Bạn không có quyền thực hiện thao tác này.');
+  await DB.ensureFresh();
+
+  const name = document.getElementById('adm_name').value.trim();
+  const price = parseInt(document.getElementById('adm_price').value||0);
+  const stock = parseInt(document.getElementById('adm_stock').value||0);
+  const note = document.getElementById('adm_note').value.trim();
+  const codesRaw = document.getElementById('adm_codes').value || '';
+  if(!name||price<=0) return alert('Nhập tên và giá hợp lệ');
+  const codes = codesRaw.split(/\r?\n/).map(s=>s.trim()).filter(s=>s);
+  const keys = DB.keys();
+  const newId = genId();
+  const newKey = {id:newId, name, price, stock: Math.max(stock, codes.length > 0 ? codes.length : stock), note, codes: codes, createdAt: Date.now()};
+  keys.push(newKey);
+  DB.saveKeys(keys);
+
+  notifyAdminAction('addKey', {id:newId, name});
+
+  alert('Thêm key thành công');
+  renderAdmin(document.getElementById('pageContent'));
+}
+
+function renderAdminKeys(){
+  if(!isCurrentAdmin()) return;
+
+  const keys = DB.keys();
+  const tbody = document.getElementById('adminKeyList');
+  tbody.innerHTML = keys.map(k=>`<tr>
+    <td>${escapeHtml(k.name)}</td>
+    <td class="price">${formatMoney(k.price)}</td>
+    <td>${k.stock}</td>
+    <td>${(k.codes? k.codes.length:0)}</td>
+    <td>
+      <button class="ghost" onclick="adminEditKey('${k.id}')">Sửa</button>
+      <button class="ghost" onclick="adminDeleteKey('${k.id}')">Xóa</button>
+      <button class="ghost" onclick="adminAddCodesPrompt('${k.id}')">Thêm mã</button>
+    </td>
+  </tr>`).join('');
+}
+
+function adminEditKey(id){
+  if(!isCurrentAdmin()) return alert('Bạn không có quyền thực hiện thao tác này.');
+
+  const k = DB.keys().find(x=>x.id===id);
+  if(!k) return alert('Không tìm thấy');
+  SwalModal(`
+    <h3 style="margin-top:0">Sửa key</h3>
+    <label>Tên</label><input id="e_name" value="${escapeHtml(k.name)}" />
+    <label style="margin-top:8px">Giá</label><input id="e_price" type="number" value="${k.price}" />
+    <label style="margin-top:8px">Số lượng</label><input id="e_stock" type="number" value="${k.stock}" />
+    <label style="margin-top:8px">Ghi chú</label><input id="e_note" value="${escapeHtml(k.note||'')}" />
+    <label style="margin-top:8px">Mã key hiện có (mỗi dòng)</label>
+    <textarea id="e_codes" rows="6">${(k.codes||[]).join('\n')}</textarea>
+    <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn" onclick="adminSaveEdit('${k.id}')">Lưu</button>
+      <button class="ghost" onclick="Swal.close()">Hủy</button>
+    </div>
+  `);
+}
+
+async function adminSaveEdit(id){
+  if(!isCurrentAdmin()) return alert('Bạn không có quyền thực hiện thao tác này.');
+  await DB.ensureFresh();
+
+  const keys = DB.keys();
+  const k = keys.find(x=>x.id===id);
+  if(!k) return alert('Không tìm thấy');
+  k.name = document.getElementById('e_name').value.trim();
+  k.price = parseInt(document.getElementById('e_price').value||0);
+  k.stock = parseInt(document.getElementById('e_stock').value||0);
+  k.note = document.getElementById('e_note').value.trim();
+  const codesRaw = document.getElementById('e_codes').value || '';
+  k.codes = codesRaw.split(/\r?\n/).map(s=>s.trim()).filter(s=>s);
+  DB.saveKeys(keys);
+
+  notifyAdminAction('editKey', {id: k.id, name: k.name});
+
+  Swal.close();
+  renderAdmin(document.getElementById('pageContent'));
+}
+
+async function adminDeleteKey(id){
+  if(!isCurrentAdmin()) return alert('Bạn không có quyền thực hiện thao tác này.');
+  await DB.ensureFresh();
+
+  if(!confirm('Xóa key này?')) return;
+  const k = DB.keys().find(x=>x.id===id);
+  const name = k ? k.name : '';
+  const keys = DB.keys().filter(x=>x.id!==id);
+  DB.saveKeys(keys);
+
+  notifyAdminAction('deleteKey', {id, name});
+
+  renderAdmin(document.getElementById('pageContent'));
+}
+
+function adminAddCodesPrompt(id){
+  if(!isCurrentAdmin()) return alert('Bạn không có quyền thực hiện thao tác này.');
+
+  const k = DB.keys().find(x=>x.id===id);
+  if(!k) return alert('Không tìm thấy');
+  SwalModal(`
+    <h3 style="margin-top:0">Thêm mã cho: ${escapeHtml(k.name)}</h3>
+    <label>Mã key mới (mỗi dòng 1 mã)</label>
+    <textarea id="add_codes" rows="6" placeholder="CODE1&#10;CODE2"></textarea>
+    <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn" onclick="adminAddCodes('${k.id}')">Thêm</button>
+      <button class="ghost" onclick="Swal.close()">Hủy</button>
+    </div>
+  `);
+}
+
+async function adminAddCodes(id){
+  if(!isCurrentAdmin()) return alert('Bạn không có quyền thực hiện thao tác này.');
+  await DB.ensureFresh();
+
+  const raw = document.getElementById('add_codes').value || '';
+  const arr = raw.split(/\r?\n/).map(s=>s.trim()).filter(s=>s);
+  if(arr.length===0) return alert('Chưa nhập mã');
+  const keys = DB.keys();
+  const k = keys.find(x=>x.id===id);
+  if(!k) return alert('Không tìm thấy');
+  k.codes = (k.codes || []).concat(arr);
+  k.stock = Math.max(k.stock, (k.codes || []).length);
+  DB.saveKeys(keys);
+
+  notifyAdminAction('addCodes', {id, count:arr.length, name:k.name});
+
+  Swal.close();
+  renderAdmin(document.getElementById('pageContent'));
+}
+
+function renderAdminOrders(){
+  if(!isCurrentAdmin()) return;
+
+  const orders = DB.orders().slice().reverse();
+  const users = DB.users();
+  const tbody = document.getElementById('adminOrdersList');
+  tbody.innerHTML = orders.map(o=>`<tr>
+    <td class="kbd">${o.id}</td>
+    <td>${users.find(u=>u.id===o.userId)?.display||'Khách'}</td>
+    <td>${o.type === 'topup' ? 'Nạp tiền' : 'Mua'}</td>
+    <td>${o.type==='topup' ? formatMoney(o.amount) : (o.qty + ' x ' + formatMoney(o.total / (o.qty||1)))}</td>
+    <td>${o.status || '-'}</td>
+    <td>
+      ${o.type==='topup' ? (o.status==='Chờ duyệt' ? `<button class="btn" onclick="adminApproveTopup('${o.id}')">Duyệt</button>` : `<span class="tiny">Đã duyệt</span>`) : ''}
+      ${o.type!=='topup' ? `<button class="ghost" onclick="adminViewOrder('${o.id}')">Xem</button>` : ''}
+    </td>
+  </tr>`).join('');
+}
+
+async function adminApproveTopup(orderId){
+  if(!isCurrentAdmin()) return alert('Bạn không có quyền thực hiện thao tác này.');
+
+  if(!confirm('Bạn có chắc muốn duyệt đơn nạp này và cộng tiền cho user?')) return;
+
+  try{
+    await DB.commit((draft) => {
+      const o = draft.orders.find(x=>x.id===orderId);
+      if(!o) throw new Error('Không tìm thấy đơn');
+      if(o.status !== 'Chờ duyệt') throw new Error('Đơn đã được xử lý');
+      const u = draft.users.find(x=>x.id===o.userId);
+      if(!u) throw new Error('Không tìm thấy user');
+      u.balance = (u.balance || 0) + (o.amount || 0);
+      o.status = 'Đã duyệt';
+    }, 'approve_topup');
+  }catch(err){
+    return alert(err && err.message ? err.message : 'Không thể duyệt đơn nạp.');
+  }
+
+  renderAdmin(document.getElementById('pageContent'));
+  alert('Đã duyệt và cộng tiền cho user.');
+}
+
+function adminViewOrder(orderId){
+  if(!isCurrentAdmin()) return alert('Bạn không có quyền thực hiện thao tác này.');
+
+  const o = DB.orders().find(x=>x.id===orderId);
+  if(!o) return alert('Không tìm thấy');
+  const users = DB.users();
+  const u = users.find(x=>x.id===o.userId);
+  const codesHtml = o.codes ? o.codes.map((c,i)=> c? `<div><strong>Mã ${i+1}:</strong> <span class="kbd">${c}</span></div>` : `<div><strong>Mã ${i+1}:</strong> <em>Chưa có</em></div>`).join('') : '-';
+  SwalModal(`
+    <h3 style="margin-top:0">Đơn ${o.id}</h3>
+    <p class="tiny">Người: ${escapeHtml(u?.display || 'Khách')}</p>
+    <p class="tiny">Loại: ${o.type || 'Mua'}</p>
+    <p class="tiny">Tổng: ${o.total ? formatMoney(o.total) : (o.amount ? formatMoney(o.amount) : '-') }</p>
+    <div style="margin-top:10px">${codesHtml}</div>
+    <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+      ${o.type === 'topup' && o.status === 'Chờ duyệt' ? `<button class="btn" onclick="adminApproveTopup('${o.id}'); Swal.close()">Duyệt nạp</button>` : ''}
+      <button class="ghost" onclick="Swal.close()">Đóng</button>
+    </div>
+  `);
+}
+
+
+function getSyncConfigForView(){
+  return DB.getSyncConfig() || { firebase:{}, shopPath:'shops/vuquockhanh-key' };
+}
+
+function renderSyncAdminCard(){
+  const cfg = getSyncConfigForView();
+  return `
+    <div class="card">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>
+          <h4 style="margin:0">Đồng bộ nhiều máy</h4>
+          <div class="tiny" style="margin-top:6px;">Dùng Firebase Realtime Database để admin sửa ở máy này và máy khác thấy ngay.</div>
+        </div>
+        <div id="syncStatusBox"></div>
+      </div>
+      <div style="margin-top:14px; display:grid; gap:12px;">
+        <div>
+          <label>Shop path dùng chung</label>
+          <input id="syncShopPath" type="text" placeholder="shops/vuquockhanh-key" value="${escapeHtml(cfg.shopPath || 'shops/vuquockhanh-key')}" />
+        </div>
+        <div>
+          <label>Firebase config JSON</label>
+          <textarea id="syncConfigJson" rows="10" placeholder='{"apiKey":"...","databaseURL":"...","projectId":"..."}'>${escapeHtml(JSON.stringify(cfg.firebase || {}, null, 2))}</textarea>
+        </div>
+        <div class="tiny" style="line-height:1.8; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); padding:12px 14px; border-radius:16px;">
+          1) Tạo Firebase project → Realtime Database.<br>
+          2) Dán Web config + databaseURL vào đây.<br>
+          3) Dùng cùng shop path trên mọi máy hoặc lưu sẵn vào file HTML rồi up hosting.
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" onclick="saveSyncConfigFromForm()">Lưu & kết nối</button>
+          <button class="ghost" onclick="testSyncNow()">Kiểm tra</button>
+          <button class="ghost" onclick="copySyncSnippet()">Copy cấu hình</button>
+          <button class="ghost" onclick="clearSyncConfigForm()">Tắt đồng bộ</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function updateSyncStatusUI(){
+  const box = document.getElementById('syncStatusBox');
+  if(!box) return;
+  const configured = DB.isSyncConfigured();
+  const connected = DB.syncConnected;
+  const bg = !configured ? 'rgba(251,191,36,0.18)' : (connected ? 'rgba(74,222,128,0.18)' : 'rgba(248,113,113,0.18)');
+  const border = !configured ? 'rgba(251,191,36,0.35)' : (connected ? 'rgba(74,222,128,0.35)' : 'rgba(248,113,113,0.35)');
+  const title = !configured ? 'Chưa cấu hình' : (connected ? 'Đang sync' : 'Lỗi kết nối');
+  box.innerHTML = `
+    <div style="padding:10px 14px; border-radius:16px; background:${bg}; border:1px solid ${border}; min-width:220px;">
+      <div style="font-weight:800;">${title}</div>
+      <div class="tiny" style="margin-top:4px; line-height:1.6;">${escapeHtml(DB.syncStateText())}<br>Path: <span class="kbd">${escapeHtml(DB.getSyncPath())}</span></div>
+    </div>
+  `;
+}
+
+async function saveSyncConfigFromForm(){
+  const raw = document.getElementById('syncConfigJson')?.value?.trim() || '';
+  const shopPath = (document.getElementById('syncShopPath')?.value || 'shops/vuquockhanh-key').trim() || 'shops/vuquockhanh-key';
+  let firebaseCfg = {};
+  try{
+    firebaseCfg = raw ? JSON.parse(raw) : {};
+  }catch(err){
+    return alert('JSON Firebase chưa đúng định dạng.');
+  }
+  DB.saveSyncConfig({ firebase: firebaseCfg, shopPath });
+  const rs = await DB.connectSync();
+  updateSyncStatusUI();
+  alert(rs.ok ? 'Đã lưu cấu hình và kết nối đồng bộ thành công.' : ('Kết nối thất bại: ' + rs.message));
+}
+
+async function testSyncNow(){
+  const rs = await DB.connectSync();
+  updateSyncStatusUI();
+  alert(rs.ok ? 'Kết nối Firebase ổn, dữ liệu đang đồng bộ nhiều máy.' : ('Kiểm tra thất bại: ' + rs.message));
+}
+
+async function copySyncSnippet(){
+  const raw = document.getElementById('syncConfigJson')?.value?.trim() || '{}';
+  const shopPath = (document.getElementById('syncShopPath')?.value || 'shops/vuquockhanh-key').trim() || 'shops/vuquockhanh-key';
+  const snippet = `window.SHOP_SYNC_BOOTSTRAP = {
+  firebase: ${raw},
+  shopPath: "${shopPath.replace(/"/g,'\"')}"
+};`;
+  try{
+    await navigator.clipboard.writeText(snippet);
+    alert('Đã copy cấu hình. Bạn có thể dán vào file HTML để mọi máy dùng chung luôn.');
+  }catch(err){
+    prompt('Copy cấu hình này:', snippet);
+  }
+}
+
+function clearSyncConfigForm(){
+  DB.disconnectSync();
+  DB.clearSyncConfig();
+  const bootstrap = getBootstrapSyncConfig();
+  document.getElementById('syncConfigJson').value = bootstrap ? JSON.stringify(bootstrap.firebase, null, 2) : '{}';
+  document.getElementById('syncShopPath').value = bootstrap ? (bootstrap.shopPath || 'shops/vuquockhanh-key') : 'shops/vuquockhanh-key';
+  updateSyncStatusUI();
+  alert('Đã tắt cấu hình đồng bộ lưu trên máy này.');
+}
+
+/* --- Utils & modal --- */
+function formatMoney(v){ return (v||0).toLocaleString('vi-VN') + '₫'; }
+function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function SwalModal(html){
+  if(document.getElementById('swalModal')) document.getElementById('swalModal').remove();
+  const div = document.createElement('div');
+  div.id='swalModal';
+  Object.assign(div.style, {
+    position:'fixed',
+    left:0,
+    right:0,
+    top:0,
+    bottom:0,
+    display:'flex',
+    alignItems:'center',
+    justifyContent:'center',
+    zIndex:220,
+    padding:'18px'
+  });
+  div.innerHTML = `
+    <div style="position:absolute; left:0; top:0; right:0; bottom:0; background:rgba(5,2,12,0.65); backdrop-filter:blur(6px);" onclick="document.getElementById('swalModal')?.remove()"></div>
+    <div style="position:relative; z-index:221; width:92%; max-width:640px;">
+      <div style="background:linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04)); border:1px solid rgba(255,255,255,0.10); padding:22px; border-radius:24px; color:#f5f3ff; box-shadow:0 30px 60px rgba(0,0,0,0.35); backdrop-filter:blur(20px);">
+        ${html}
+      </div>
+    </div>
+  `;
+  document.body.appendChild(div);
+}
+
+function SwalClose(){ document.getElementById('swalModal')?.remove(); }
+
+/* --- Khởi tạo --- */
+async function bootstrapApp(){
+  try{
+    await DB.init();
+  }catch(err){
+    console.error('Khởi tạo dữ liệu lỗi:', err);
+  }
+  initRealtime();
+  bootInteractiveFX();
+  updateUserSummary();
+  createNavButtons();
+  navigateTo('Trang chủ');
+}
+bootstrapApp();
+
+window.navigateTo = navigateTo;
+window.startPurchase = startPurchase;
+window.viewKey = viewKey;
+window.doTopUp = doTopUp;
+window.doLogin = doLogin;
+window.doRegister = doRegister;
+window.adminAddKey = adminAddKey;
+window.adminEditKey = adminEditKey;
+window.adminDeleteKey = adminDeleteKey;
+window.adminAddCodesPrompt = adminAddCodesPrompt;
+window.adminAddCodes = adminAddCodes;
+window.adminApproveTopup = adminApproveTopup;
+window.adminViewOrder = adminViewOrder;
+window.confirmLogout = confirmLogout;
+window.toggleAccountMenu = toggleAccountMenu;
+window.toggleMobileNav = toggleMobileNav;
+window.Swal = {open:SwalModal, close:SwalClose};
+window.saveSyncConfigFromForm = saveSyncConfigFromForm;
+window.testSyncNow = testSyncNow;
+window.copySyncSnippet = copySyncSnippet;
+window.clearSyncConfigForm = clearSyncConfigForm;
+</script>
+
+</body>
+</html>
